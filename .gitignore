@@ -2,7 +2,23 @@ build
 dist / media
 node_modules
 .DS_Store
+# Environment files & secrets
 .env
+.env*.local
+.env.development
+.env.test
+.env.production
+.env.staging
+*.pem
+*.key
+*.cert
+*.pfx
+credentials.json
+service-account*.json
+
+# IDE and reference files
+.cursor/
+stitch_reference/
 .next
 next-env.d.ts
 *.tsbuildinfo

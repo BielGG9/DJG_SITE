@@ -43,8 +43,20 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+
+  --font-headline: var(--font-inter), sans-serif;
+  --font-body: var(--font-body-custom), sans-serif;
+  --font-sans: var(--font-body-custom), sans-serif;
+
+  --color-surface: #fcf9f3;
+  --color-surface-low: #f6f3ed;
+  --color-surface-card: #ffffff;
+  --color-surface-dim: #dcdad4;
+  --color-navy-dark: #071526;
+  --color-navy-deep: #0c2340;
+  --color-brand-orange: #ea580c;
+  --color-brand-cyan: #00b4d8;
+  --color-brand-gold: #fedeb2;
 
   --color-djg-navy: #0c2340;
   --color-djg-navy-dark: #071526;

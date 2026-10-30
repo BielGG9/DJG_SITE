@@ -2,7 +2,21 @@
 const config = {
   theme: {
     extend: {
+      fontFamily: {
+        headline: ['var(--font-inter)', 'sans-serif'],
+        body: ['var(--font-body-custom)', 'sans-serif'],
+        sans: ['var(--font-body-custom)', 'sans-serif'],
+      },
       colors: {
+        surface: '#fcf9f3',
+        'surface-low': '#f6f3ed',
+        'surface-card': '#ffffff',
+        'surface-dim': '#dcdad4',
+        'navy-dark': '#071526',
+        'navy-deep': '#0c2340',
+        'brand-orange': '#ea580c',
+        'brand-cyan': '#00b4d8',
+        'brand-gold': '#fedeb2',
         djg: {
           navy: '#0c2340',
           'navy-dark': '#071526',
