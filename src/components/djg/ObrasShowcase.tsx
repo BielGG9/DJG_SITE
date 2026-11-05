@@ -432,13 +432,13 @@ export const ObrasShowcase: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={`Galeria de fotos de ${activeObra.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200 select-none"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200 select-none overflow-x-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedObraIndex(null)
           }}
         >
           {/* Card Flutuante do Modal (Sem sensação de sair da tela) */}
-          <div className="relative w-full max-w-5xl bg-[#14171d] border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-5xl bg-[#14171d] border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in zoom-in-95 duration-200 overflow-x-hidden">
             {/* Header do Modal com Identificação da Casa e Ações */}
             <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0f1115] shrink-0 gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -456,7 +456,7 @@ export const ObrasShowcase: React.FC = () => {
                   <button
                     type="button"
                     onClick={prevObra}
-                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors border-r border-white/10"
+                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors border-r border-white/10 cursor-pointer"
                     title="Obra anterior"
                   >
                     ← Anterior
@@ -464,7 +464,7 @@ export const ObrasShowcase: React.FC = () => {
                   <button
                     type="button"
                     onClick={nextObra}
-                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors"
+                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                     title="Próxima obra"
                   >
                     Próxima →
@@ -486,8 +486,8 @@ export const ObrasShowcase: React.FC = () => {
               </div>
             </div>
 
-            {/* Palco Central da Foto com Setas Integradas nos Dois Lados */}
-            <div className="relative flex-1 min-h-[300px] sm:min-h-[440px] max-h-[58vh] bg-black/70 flex items-center justify-center overflow-hidden">
+            {/* Palco Central da Foto com Altura Garantida e Setas nos Dois Lados */}
+            <div className="relative w-full h-[320px] sm:h-[440px] md:h-[520px] bg-black/95 flex items-center justify-center overflow-hidden">
               {/* Seta Esquerda */}
               <button
                 type="button"
@@ -496,20 +496,22 @@ export const ObrasShowcase: React.FC = () => {
                   prevPhoto()
                 }}
                 aria-label="Foto anterior deste projeto (seta esquerda)"
-                className="absolute left-3 sm:left-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-white hover:text-black border border-white/20 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-sm cursor-pointer"
+                className="absolute left-3 sm:left-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/80 hover:bg-white hover:text-black border border-white/25 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-md cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
-              {/* Imagem em Exibição */}
-              <div className="relative w-full h-full">
+              {/* Imagem em Exibição com Chave Única e Carregamento Imediato */}
+              <div className="absolute inset-0 flex items-center justify-center">
                 <Image
+                  key={`${activeObra.id}-${selectedPhotoIndex}-${currentPhoto.url}`}
                   src={currentPhoto.url}
                   alt={`${activeObra.title} — ${currentPhoto.title}`}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-contain"
+                  unoptimized
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-contain select-none"
                 />
               </div>
 
@@ -521,13 +523,13 @@ export const ObrasShowcase: React.FC = () => {
                   nextPhoto()
                 }}
                 aria-label="Próxima foto deste projeto (seta direita)"
-                className="absolute right-3 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-white hover:text-black border border-white/20 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-sm cursor-pointer"
+                className="absolute right-3 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/80 hover:bg-white hover:text-black border border-white/25 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-md cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
               {/* Legenda sutil no rodapé da foto */}
-              <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none">
+              <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none z-10">
                 <p className="text-xs sm:text-sm text-white font-medium">
                   {currentPhoto.title}
                 </p>
@@ -539,10 +541,10 @@ export const ObrasShowcase: React.FC = () => {
               </div>
             </div>
 
-            {/* Barra Inferior com Miniaturas e Ação Direta */}
-            <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#0f1115] flex items-center justify-between gap-4 shrink-0">
+            {/* Barra Inferior com Miniaturas sem Barra de Rolagem */}
+            <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#0f1115] flex items-center justify-between gap-4 shrink-0 overflow-x-hidden">
               {/* Miniaturas de fotos desta obra */}
-              <div className="flex items-center gap-2 overflow-x-auto max-w-full py-0.5">
+              <div className="flex items-center gap-2 overflow-x-auto max-w-full py-0.5 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                 {activeObra.photos.map((photo, idx) => (
                   <button
                     key={idx}
@@ -555,7 +557,7 @@ export const ObrasShowcase: React.FC = () => {
                     }`}
                     title={photo.title}
                   >
-                    <Image src={photo.url} alt={photo.title} fill className="object-cover" />
+                    <Image src={photo.url} alt={photo.title} fill unoptimized className="object-cover" />
                   </button>
                 ))}
               </div>
