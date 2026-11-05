@@ -17,7 +17,7 @@ export const OrcamentoForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
 
-  const whatsappDirectNumber = '5563999464338'
+  const whatsappDirectNumber = '5563992651933'
   const directWhatsappUrl =
     `https://wa.me/${whatsappDirectNumber}?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20de%20projeto%20com%20a%20diretoria%20da%20DJG.`
 
@@ -120,7 +120,7 @@ export const OrcamentoForm: React.FC = () => {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <span>Falar Direto no WhatsApp: (63) 99946-4338</span>
+                <span>Falar Direto no WhatsApp: (63) 99265-1933</span>
               </a>
             </div>
           </div>

@@ -74,18 +74,18 @@ export async function Footer() {
 
               <a
                 className="flex items-center gap-2 hover:text-white transition-colors text-white/90 font-medium"
-                href="https://wa.me/5563999464338"
+                href="https://wa.me/5563992651933"
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <span className="tabular-nums">(63) 99946-4338</span>
+                <span className="tabular-nums">(63) 99265-1933 (WhatsApp)</span>
               </a>
 
               <a
                 className="hover:text-white transition-colors text-neutral-400 tabular-nums"
-                href="tel:63992651933"
+                href="tel:63984593730"
               >
-                (63) 99265-1933
+                (63) 98459-3730
               </a>
 
               <div className="flex items-center gap-4 pt-2 text-neutral-400">

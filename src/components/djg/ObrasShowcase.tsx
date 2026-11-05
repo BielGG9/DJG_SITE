@@ -270,7 +270,7 @@ export const ObrasShowcase: React.FC = () => {
   }, [obrasEntregues.length])
 
   const generateProjectWhatsAppUrl = (obra: ObraItem, photo?: ObraPhoto | null) => {
-    const whatsappBase = '5563999464338'
+    const whatsappBase = '5563992651933'
     const photoContext = photo ? ` (Ref. Visual: ${photo.title})` : ''
     const msg = `Olá! Estive no site da DJG Engenharia e me encantei com a *${obra.title}* (${obra.location} • ${obra.metragem})${photoContext}.\n\nGostaria de solicitar uma análise técnica e estimativa orçamentária para construir nesse mesmo padrão de acabamento.`
     return `https://wa.me/${whatsappBase}?text=${encodeURIComponent(msg)}`
