@@ -12,6 +12,50 @@ import './index.css'
 
 import { getClientSideURL } from '@/utilities/getURL'
 
+// Deduplicação de requisições /api/users/me (otimização de network)
+// Evita que o PayloadAdminBar dispare duas requisições idênticas simultâneas na montagem
+if (typeof window !== 'undefined') {
+  const originalFetch = window.fetch
+  let meInFlight: Promise<Response> | null = null
+
+  if (!(originalFetch as any).__me_deduped) {
+    const dedupedFetch = async function (this: any, ...args: Parameters<typeof originalFetch>) {
+      const url =
+        typeof args[0] === 'string'
+          ? args[0]
+          : args[0] instanceof Request
+            ? args[0].url
+            : ''
+
+      if (url.includes('/users/me')) {
+        if (meInFlight) {
+          return meInFlight.then((res) => res.clone())
+        }
+
+        meInFlight = originalFetch
+          .apply(this, args)
+          .then((res) => {
+            setTimeout(() => {
+              meInFlight = null
+            }, 3000)
+            return res
+          })
+          .catch((err) => {
+            meInFlight = null
+            throw err
+          })
+
+        return meInFlight.then((res) => res.clone())
+      }
+
+      return originalFetch.apply(this, args)
+    }
+
+    ;(dedupedFetch as any).__me_deduped = true
+    window.fetch = dedupedFetch
+  }
+}
+
 const baseClass = 'admin-bar'
 
 const collectionLabels = {

@@ -12,7 +12,7 @@ import React from 'react'
 import { importMap } from './admin/importMap.js'
 import './custom.css'
 
-export const generateMetadata = metadata
+export const generateMetadata = async () => metadata
 
 type Args = {
   children: React.ReactNode
