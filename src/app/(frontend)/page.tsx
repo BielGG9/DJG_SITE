@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="w-full bg-[#071526] text-white selection:bg-[#ea580c] selection:text-white">
+    <main className="w-full bg-[#0c0d10] text-[#f4f4f5] selection:bg-white/20 selection:text-white">
       <HeroSection />
       <DiferenciaisSection />
       <ObrasShowcase />

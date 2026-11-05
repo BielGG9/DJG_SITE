@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export async function Footer() {
   return (
-    <footer className="w-full bg-[#071526] text-white border-t border-white/10" id="contato">
+    <footer className="w-full bg-[#0c0d10] text-[#f4f4f5] border-t border-white/10" id="contato">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Col 1: Logo */}
@@ -20,17 +20,17 @@ export async function Footer() {
                 />
               </div>
             </Link>
-            <p className="text-xs text-white/50 leading-relaxed">
-              Do projeto à realidade: construções e obras com rigor técnico e diretoria presente no canteiro em Palmas - TO.
+            <p className="text-xs text-neutral-400 leading-relaxed font-light">
+              Do projeto à realidade: construções residenciais com rigor técnico e diretoria presente no canteiro em Palmas - TO.
             </p>
           </div>
 
           {/* Col 2: Navegue no site */}
           <div className="flex flex-col">
-            <h4 className="text-white font-semibold mb-4 text-base tracking-wide font-headline">
+            <h4 className="text-white font-medium mb-4 text-base tracking-wide font-headline">
               Navegue no site
             </h4>
-            <ul className="flex flex-col gap-2.5 text-xs text-white/60">
+            <ul className="flex flex-col gap-2.5 text-xs text-neutral-400">
               <li>
                 <Link className="hover:text-white transition-colors" href="/#obras">
                   Obras Entregues
@@ -61,10 +61,10 @@ export async function Footer() {
 
           {/* Col 3: Contato */}
           <div className="flex flex-col">
-            <h4 className="text-white font-semibold mb-4 text-base tracking-wide font-headline">
+            <h4 className="text-white font-medium mb-4 text-base tracking-wide font-headline">
               Contato
             </h4>
-            <div className="flex flex-col gap-3 text-xs text-white/60">
+            <div className="flex flex-col gap-3 text-xs text-neutral-400">
               <a
                 className="hover:text-white transition-colors"
                 href="mailto:comercial@djgengenharia.com"
@@ -78,23 +78,20 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <svg className="w-4 h-4 fill-current shrink-0 text-[#25D366]" viewBox="0 0 24 24">
-                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.53c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.24-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.09-.23-.15-.48-.27z" />
-                </svg>
                 <span className="tabular-nums">(63) 99946-4338</span>
               </a>
 
               <a
-                className="hover:text-white transition-colors text-white/70 tabular-nums"
+                className="hover:text-white transition-colors text-neutral-400 tabular-nums"
                 href="tel:63992651933"
               >
                 (63) 99265-1933
               </a>
 
-              <div className="flex items-center gap-4 pt-2 text-white/70">
+              <div className="flex items-center gap-4 pt-2 text-neutral-400">
                 <a
                   aria-label="Instagram DJG Engenharia"
-                  className="hover:text-[#ea580c] transition-colors"
+                  className="hover:text-white transition-colors"
                   href="https://instagram.com/djg_engenharia"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -107,77 +104,65 @@ export async function Footer() {
             </div>
           </div>
 
-          {/* Col 4: Localização com Mapa Blueprint SVG de Palmas */}
+          {/* Col 4: Localização com Mapa Blueprint Arquitetural */}
           <div className="flex flex-col">
-            <h4 className="text-white font-semibold mb-4 text-base tracking-wide font-headline">
+            <h4 className="text-white font-medium mb-4 text-base tracking-wide font-headline">
               Localização
             </h4>
-            <div className="relative rounded-sm overflow-hidden border border-white/15 h-36 bg-[#0c2340] group">
-              <div className="absolute inset-0 bg-[#071526]">
+            <div className="relative rounded-sm overflow-hidden border border-white/10 h-36 bg-[#14171d] group">
+              <div className="absolute inset-0 bg-[#0c0d10]">
                 <svg
-                  className="w-full h-full opacity-60"
+                  className="w-full h-full opacity-40"
                   preserveAspectRatio="xMidYMid slice"
                   viewBox="0 0 300 180"
                   aria-hidden="true"
                 >
-                  <rect fill="#0c2340" height="180" width="300" />
+                  <rect fill="#14171d" height="180" width="300" />
                   <path
                     d="M110 0 C115 50, 125 120, 140 180"
                     fill="none"
-                    stroke="#00b4d8"
-                    strokeOpacity="0.35"
+                    stroke="#27272a"
+                    strokeOpacity="0.8"
                     strokeWidth="40"
                   />
-                  <path d="M0 45 L300 65" fill="none" stroke="#1c2d42" strokeWidth="3" />
-                  <path d="M0 115 L300 135" fill="none" stroke="#1c2d42" strokeWidth="3" />
-                  <path d="M70 0 L90 180" fill="none" stroke="#1c2d42" strokeWidth="3" />
-                  <path d="M220 0 L210 180" fill="none" stroke="#1c2d42" strokeWidth="4" />
-                  <circle cx="145" cy="75" fill="#ea580c" r="5" />
+                  <path d="M0 45 L300 65" fill="none" stroke="#3f3f46" strokeWidth="1.5" />
+                  <path d="M0 115 L300 135" fill="none" stroke="#3f3f46" strokeWidth="1.5" />
+                  <path d="M70 0 L90 180" fill="none" stroke="#3f3f46" strokeWidth="1.5" />
+                  <path d="M220 0 L210 180" fill="none" stroke="#3f3f46" strokeWidth="2" />
+                  <circle cx="145" cy="75" fill="#ffffff" r="4" />
                   <circle
                     cx="145"
                     cy="75"
                     fill="none"
-                    stroke="#ea580c"
+                    stroke="#ffffff"
                     strokeOpacity="0.4"
-                    strokeWidth="6"
-                    r="9"
+                    strokeWidth="3"
+                    r="8"
                   />
                   <text
-                    fill="#fedeb2"
+                    fill="#ffffff"
                     fontFamily="sans-serif"
                     fontSize="8"
-                    fontWeight="bold"
+                    fontWeight="500"
                     x="160"
                     y="78"
                   >
                     Orla 14 Residence
                   </text>
                   <text
-                    fill="#ffffff"
-                    fillOpacity="0.7"
+                    fill="#a1a1aa"
                     fontFamily="sans-serif"
-                    fontSize="9"
-                    fontWeight="bold"
+                    fontSize="8"
                     x="165"
                     y="120"
                   >
                     Palmas
                   </text>
-                  <text
-                    fill="#00b4d8"
-                    fillOpacity="0.7"
-                    fontFamily="sans-serif"
-                    fontSize="7"
-                    x="100"
-                    y="150"
-                  >
-                    Lago de Palmas
-                  </text>
                 </svg>
               </div>
 
               <a
-                className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-black/70 backdrop-blur-sm text-[0.65rem] font-semibold text-white uppercase tracking-wider flex items-center gap-1 border border-white/20 hover:bg-[#ea580c] transition-colors z-10"
+                className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-black/80 backdrop-blur-sm text-[0.65rem] font-medium text-white uppercase tracking-wider flex items-center gap-1 border border-white/20 hover:bg-white hover:text-black transition-colors z-10"
                 href="https://maps.google.com/?q=Orla+14+Palmas+TO"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -185,7 +170,7 @@ export async function Footer() {
                 <span>Abrir no Google Maps</span>
               </a>
 
-              <span className="absolute bottom-2 right-2 text-[0.6rem] text-white/50 z-10 font-medium tracking-wider uppercase">
+              <span className="absolute bottom-2 right-2 text-[0.6rem] text-neutral-400 z-10 font-medium tracking-wider uppercase">
                 Palmas - TO
               </span>
             </div>
@@ -194,7 +179,7 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-6 text-center">
-        <p className="text-xs text-white/40 tracking-wider">
+        <p className="text-xs text-neutral-500 tracking-wider">
           © {new Date().getFullYear()} DJG Engenharia — Todos os direitos reservados.
         </p>
       </div>

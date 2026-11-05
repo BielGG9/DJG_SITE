@@ -52,21 +52,21 @@
   --color-surface-low: #f6f3ed;
   --color-surface-card: #ffffff;
   --color-surface-dim: #dcdad4;
-  --color-navy-dark: #071526;
-  --color-navy-deep: #0c2340;
-  --color-brand-orange: #ea580c;
-  --color-brand-cyan: #00b4d8;
-  --color-brand-gold: #fedeb2;
+  --color-navy-dark: #0c0d10;
+  --color-navy-deep: #14171d;
+  --color-brand-orange: #d4d4d8;
+  --color-brand-cyan: #71717a;
+  --color-brand-gold: #c5a880;
 
-  --color-djg-navy: #0c2340;
-  --color-djg-navy-dark: #071526;
-  --color-djg-navy-light: #163660;
-  --color-djg-cyan: #00b4d8;
-  --color-djg-cyan-light: #38bdf8;
-  --color-djg-cyan-dark: #0284c7;
-  --color-djg-orange: #ea580c;
-  --color-djg-orange-hover: #c2410c;
-  --color-djg-gold: #f59e0b;
+  --color-djg-navy: #14171d;
+  --color-djg-navy-dark: #0c0d10;
+  --color-djg-navy-light: #1e222b;
+  --color-djg-cyan: #71717a;
+  --color-djg-cyan-light: #a1a1aa;
+  --color-djg-cyan-dark: #3f3f46;
+  --color-djg-orange: #ffffff;
+  --color-djg-orange-hover: #e4e4e7;
+  --color-djg-gold: #c5a880;
 }
 
 @layer utilities {
