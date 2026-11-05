@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Logo } from '@/components/Logo/Logo'
 import { ArrowRight, CheckCircle2, AlertCircle, X, ShieldCheck } from 'lucide-react'
 
 export const OrcamentoForm: React.FC = () => {
@@ -83,11 +82,6 @@ export const OrcamentoForm: React.FC = () => {
 
       <div className="w-full max-w-3xl mx-auto px-6 relative z-10">
         <div className="bg-[#14171d] border border-white/10 p-8 sm:p-12 shadow-2xl flex flex-col items-center">
-          {/* Logo no Topo — limpa e completa igual à toolbar, sem camada preta atrás */}
-          <div className="mb-5 flex justify-center flex-shrink-0">
-            <Logo priority="high" />
-          </div>
-
           {/* Cabeçalho no Topo */}
           <div className="text-center max-w-xl mx-auto mb-8 flex flex-col gap-2">
             <span className="text-[0.7rem] uppercase tracking-widest text-neutral-400 font-mono">
