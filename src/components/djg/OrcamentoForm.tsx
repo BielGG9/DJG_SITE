@@ -17,10 +17,6 @@ export const OrcamentoForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
 
-  const whatsappDirectNumber = '5563992651933'
-  const directWhatsappUrl =
-    `https://wa.me/${whatsappDirectNumber}?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20de%20projeto%20com%20a%20diretoria%20da%20DJG.`
-
   // Escuta seleção de projeto a partir do modal de fotos
   useEffect(() => {
     const handleSetProjeto = (e: any) => {
@@ -108,20 +104,6 @@ export const OrcamentoForm: React.FC = () => {
               <p className="text-sm text-neutral-400 leading-relaxed font-light">
                 Preencha seus dados para receber um diagnóstico de viabilidade executiva e estimativa orçamentária detalhada com a nossa diretoria de engenharia em até 24h úteis.
               </p>
-            </div>
-
-            <div className="pt-2 flex flex-col gap-3">
-              <span className="text-xs text-neutral-400 font-light">
-                Prefere conversar diretamente sem preencher formulário?
-              </span>
-              <a
-                className="inline-flex items-center gap-3 px-5 py-3 bg-white/5 hover:bg-white/10 text-white text-xs font-medium uppercase tracking-wider transition-colors border border-white/15 focus-visible:ring-2 focus-visible:ring-white w-max"
-                href={directWhatsappUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span>Falar Direto no WhatsApp: (63) 99265-1933</span>
-              </a>
             </div>
           </div>
 
