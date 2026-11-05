@@ -81,34 +81,34 @@ export const OrcamentoForm: React.FC = () => {
     <section className="w-full bg-[#0c0d10] text-[#f4f4f5] py-20 relative overflow-hidden" id="analise">
       <div id="orcamento" className="scroll-mt-24" />
 
-      <div className="w-full max-w-5xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="bg-[#14171d] border border-white/10 p-8 sm:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10">
-          {/* Left Callout */}
-          <div className="md:w-1/2 flex flex-col gap-6">
-            <div className="flex items-center gap-3">
-              <div className="relative w-11 h-11 border border-white/15 bg-[#0c0d10] overflow-hidden rounded-sm flex-shrink-0">
-                <Image
-                  alt="DJG Engenharia"
-                  src="/images/stitch/logo_stitch.png"
-                  fill
-                  className="object-contain p-1"
-                  sizes="44px"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h2 className="font-headline text-2xl sm:text-3xl font-medium text-white tracking-tight">
-                Análise Técnica e Viabilidade do seu Projeto
-              </h2>
-              <p className="text-sm text-neutral-400 leading-relaxed font-light">
-                Preencha seus dados para receber um diagnóstico de viabilidade executiva e estimativa orçamentária detalhada com a nossa diretoria de engenharia em até 24h úteis.
-              </p>
-            </div>
+      <div className="w-full max-w-3xl mx-auto px-6 relative z-10">
+        <div className="bg-[#14171d] border border-white/10 p-8 sm:p-12 shadow-2xl flex flex-col items-center">
+          {/* Logo no Topo */}
+          <div className="relative w-14 h-14 border border-white/15 bg-[#0c0d10] overflow-hidden rounded-sm mb-5 flex-shrink-0">
+            <Image
+              alt="DJG Engenharia"
+              src="/images/stitch/logo_stitch.png"
+              fill
+              className="object-contain p-2"
+              sizes="56px"
+            />
           </div>
 
-          {/* Minimal Right Form */}
-          <div className="w-full md:w-1/2 bg-[#0c0d10] p-6 sm:p-8 border border-white/10">
+          {/* Cabeçalho no Topo */}
+          <div className="text-center max-w-xl mx-auto mb-8 flex flex-col gap-2">
+            <span className="text-[0.7rem] uppercase tracking-widest text-neutral-400 font-mono">
+              Atendimento Exclusivo • Diretoria Técnica
+            </span>
+            <h2 className="font-headline text-2xl sm:text-3xl font-medium text-white tracking-tight">
+              Análise Técnica e Viabilidade do seu Projeto
+            </h2>
+            <p className="text-sm text-neutral-400 leading-relaxed font-light">
+              Preencha seus dados para receber um diagnóstico de viabilidade executiva e estimativa orçamentária detalhada com a nossa diretoria de engenharia em até 24h úteis.
+            </p>
+          </div>
+
+          {/* Minimal Form Container */}
+          <div className="w-full bg-[#0c0d10] p-6 sm:p-8 border border-white/10">
             {submitted ? (
               <div
                 role="status"
