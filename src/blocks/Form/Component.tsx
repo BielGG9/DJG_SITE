@@ -47,15 +47,25 @@ export const FormBlock: React.FC<
   const router = useRouter()
 
   const onSubmit = useCallback(
-    (data: FormFieldBlock[]) => {
+    (data: any) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
         setError(undefined)
 
-        const dataToSend = Object.entries(data).map(([name, value]) => ({
-          field: name,
-          value,
-        }))
+        // Item 12: Honeypot Anti-Bot Trap
+        // Se o campo oculto estiver preenchido, é um bot de spam automatizado
+        if (data?._hp_website) {
+          setIsLoading(false)
+          setHasSubmitted(true)
+          return
+        }
+
+        const dataToSend = Object.entries(data)
+          .filter(([name]) => name !== '_hp_website')
+          .map(([name, value]) => ({
+            field: name,
+            value,
+          }))
 
         // delay loading indicator by 1s
         loadingTimerID = setTimeout(() => {
@@ -127,6 +137,16 @@ export const FormBlock: React.FC<
           {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+              {/* Item 12: Honeypot Anti-Bot (invisível e inacessível para usuários humanos) */}
+              <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register('_hp_website' as any)}
+                />
+              </div>
+
               <div className="mb-4 last:mb-0">
                 {formFromProps &&
                   formFromProps.fields &&

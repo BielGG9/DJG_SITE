@@ -16,6 +16,13 @@ const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Mídia / Imagem',
+    plural: 'Mídias & Imagens',
+  },
+  admin: {
+    defaultColumns: ['filename', 'category', 'alt', 'filesize', 'updatedAt'],
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -26,11 +33,31 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
-      //required: true,
+      label: 'Texto Alternativo (Alt)',
+      admin: {
+        description: 'Descrição da imagem para acessibilidade e otimização nos motores de busca (SEO).',
+      },
+    },
+    {
+      name: 'category',
+      type: 'select',
+      label: 'Categoria da Imagem',
+      defaultValue: 'projects',
+      options: [
+        { label: 'Obras & Projetos', value: 'projects' },
+        { label: 'Banners & Capas', value: 'banners' },
+        { label: 'Institucional & Equipe', value: 'institutional' },
+        { label: 'Identidade Visual & Logos', value: 'branding' },
+        { label: 'Geral / Outros', value: 'general' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'caption',
       type: 'richText',
+      label: 'Legenda',
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
           return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()]
@@ -42,42 +69,48 @@ export const Media: CollectionConfig = {
     // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload
     staticDir: path.resolve(dirname, '../../public/media'),
     adminThumbnail: 'thumbnail',
+    focalPoint: true,
+    imageSizes: [
+      {
+        name: 'thumbnail',
+        width: 300,
+      },
+      {
+        name: 'square',
+        width: 500,
+        height: 500,
+      },
+      {
+        name: 'small',
+        width: 600,
+      },
+      {
+        name: 'medium',
+        width: 900,
+      },
+      {
+        name: 'large',
+        width: 1400,
+      },
+      {
+        name: 'xlarge',
+        width: 1920,
+      },
+      {
+        name: 'og',
+        width: 1200,
+        height: 630,
+        crop: 'center',
+      },
+    ],
+    // Item 16: Restringir uploads (MIME whitelist para prevenir execução de scripts/malware)
+    mimeTypes: [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+      'image/avif',
+      'application/pdf',
+    ],
   },
-}
-
-export const mediaSharpOptions = {
-  focalPoint: true,
-  variants: [
-    {
-      name: 'thumbnail',
-      width: 300,
-    },
-    {
-      name: 'square',
-      width: 500,
-      height: 500,
-    },
-    {
-      name: 'small',
-      width: 600,
-    },
-    {
-      name: 'medium',
-      width: 900,
-    },
-    {
-      name: 'large',
-      width: 1400,
-    },
-    {
-      name: 'xlarge',
-      width: 1920,
-    },
-    {
-      name: 'og',
-      width: 1200,
-      height: 630,
-      crop: 'center',
-    },
-  ],
 }

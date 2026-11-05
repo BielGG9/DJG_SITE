@@ -5,6 +5,11 @@ import { authenticated } from '../access/authenticated'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  // Item 17: Trim de resposta - retorna apenas campos necessários em relacionamentos
+  defaultPopulate: {
+    title: true,
+    slug: true,
+  },
   access: {
     create: authenticated,
     delete: authenticated,
