@@ -13,6 +13,6 @@ services:
       - pgdata:/var/lib/postgresql/data
     logging:
       driver: none
-
+  
 volumes:
   pgdata:

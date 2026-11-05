@@ -4,11 +4,10 @@ node_modules
 .DS_Store
 # Environment files & secrets
 .env
-.env*.local
-.env.development
-.env.test
-.env.production
-.env.staging
+.env.*
+!.env.example
+*.env
+test.env
 *.pem
 *.key
 *.cert
