@@ -426,157 +426,150 @@ export const ObrasShowcase: React.FC = () => {
         </div>
       </section>
 
-      {/* Lightbox / Álbum de Fotos da Construção Selecionada */}
+      {/* Modal Flutuante / Galeria de Fotos da Residência Selecionada */}
       {activeObra && currentPhoto && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#0a0b0d]/98 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 lg:p-8 animate-in fade-in duration-200 select-none"
+          aria-label={`Galeria de fotos de ${activeObra.title}`}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200 select-none"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedObraIndex(null)
+          }}
         >
-          {/* Header da Galeria com Identificação da Casa & Seletor de Obras */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-4 max-w-7xl w-full mx-auto gap-4">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <span className="px-3 py-1 bg-white/10 text-white text-xs font-medium uppercase tracking-wider tabular-nums w-max border border-white/15">
-                Álbum // {activeObra.title}
-              </span>
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-neutral-400 tracking-wider uppercase">
-                  {activeObra.location} • {activeObra.metragem}
+          {/* Card Flutuante do Modal (Sem sensação de sair da tela) */}
+          <div className="relative w-full max-w-5xl bg-[#14171d] border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in zoom-in-95 duration-200">
+            {/* Header do Modal com Identificação da Casa e Ações */}
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0f1115] shrink-0 gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-headline text-base sm:text-lg font-medium text-white truncate">
+                  {activeObra.title}
                 </span>
-                <span className="text-xs text-white/20">|</span>
-                <span className="text-xs text-neutral-400 font-medium">
-                  Foto {selectedPhotoIndex + 1} de {activeObra.photos.length}
+                <span className="text-xs text-neutral-400 font-light hidden sm:inline whitespace-nowrap">
+                  • {activeObra.location} ({activeObra.metragem})
                 </span>
+              </div>
+
+              {/* Controles de Navegação entre Obras e Fechar */}
+              <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div className="hidden md:flex items-center border border-white/10 bg-white/5 text-xs text-neutral-300 rounded-sm overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={prevObra}
+                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors border-r border-white/10"
+                    title="Obra anterior"
+                  >
+                    ← Anterior
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextObra}
+                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors"
+                    title="Próxima obra"
+                  >
+                    Próxima →
+                  </button>
+                </div>
+
+                <span className="text-xs text-neutral-400 tabular-nums">
+                  {selectedPhotoIndex + 1} / {activeObra.photos.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedObraIndex(null)}
+                  aria-label="Fechar galeria"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 border border-white/10 hover:border-white/20 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
-            {/* Ações de Topo: Alternar Obra e Fechar */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="hidden md:flex items-center border border-white/15 bg-white/5 text-xs text-white/80">
-                <button
-                  type="button"
-                  onClick={prevObra}
-                  className="px-2.5 py-1.5 hover:bg-white/10 hover:text-white transition-colors border-r border-white/10"
-                  title="Obra anterior"
-                >
-                  ← Obra Anterior
-                </button>
-                <button
-                  type="button"
-                  onClick={nextObra}
-                  className="px-2.5 py-1.5 hover:bg-white/10 hover:text-white transition-colors"
-                  title="Próxima obra"
-                >
-                  Próxima Obra →
-                </button>
-              </div>
-
+            {/* Palco Central da Foto com Setas Integradas nos Dois Lados */}
+            <div className="relative flex-1 min-h-[300px] sm:min-h-[440px] max-h-[58vh] bg-black/70 flex items-center justify-center overflow-hidden">
+              {/* Seta Esquerda */}
               <button
                 type="button"
-                onClick={() => setSelectedObraIndex(null)}
-                aria-label="Fechar galeria"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-neutral-400 hover:text-white border border-white/15 hover:border-white/30 hover:bg-white/5 text-xs uppercase tracking-widest transition-all"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  prevPhoto()
+                }}
+                aria-label="Foto anterior deste projeto (seta esquerda)"
+                className="absolute left-3 sm:left-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-white hover:text-black border border-white/20 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-sm cursor-pointer"
               >
-                <span>Fechar</span>
-                <X className="w-4 h-4 text-white" />
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
-            </div>
-          </div>
 
-          {/* Palco Central da Foto Específica */}
-          <div className="relative flex-1 flex items-center justify-center my-3 max-w-6xl w-full mx-auto overflow-hidden">
-            {/* Botão Foto Anterior */}
-            <button
-              type="button"
-              onClick={prevPhoto}
-              aria-label="Foto anterior deste projeto (seta esquerda)"
-              className="absolute left-2 sm:left-4 z-20 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 hover:border-white flex items-center justify-center text-white transition-all backdrop-blur-md shadow-2xl"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
+              {/* Imagem em Exibição */}
+              <div className="relative w-full h-full">
+                <Image
+                  src={currentPhoto.url}
+                  alt={`${activeObra.title} — ${currentPhoto.title}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-contain"
+                />
+              </div>
 
-            {/* Imagem Ampliada */}
-            <div className="relative w-full h-[52vh] sm:h-[62vh] lg:h-[68vh] rounded-sm overflow-hidden shadow-2xl border border-white/10 bg-black/40">
-              <Image
-                src={currentPhoto.url}
-                alt={`${activeObra.title} — ${currentPhoto.title}`}
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-contain"
-              />
+              {/* Seta Direita */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  nextPhoto()
+                }}
+                aria-label="Próxima foto deste projeto (seta direita)"
+                className="absolute right-3 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-white hover:text-black border border-white/20 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-sm cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
 
-              {/* Legenda em Overlay sobre a foto */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
-                <span className="text-xs uppercase tracking-widest text-neutral-300 font-medium">
+              {/* Legenda sutil no rodapé da foto */}
+              <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none">
+                <p className="text-xs sm:text-sm text-white font-medium">
                   {currentPhoto.title}
-                </span>
-                <p className="text-xs sm:text-sm text-neutral-400 font-light mt-0.5">
-                  {currentPhoto.subtitle}
                 </p>
+                {currentPhoto.subtitle && (
+                  <p className="text-[11px] sm:text-xs text-neutral-400 font-light mt-0.5">
+                    {currentPhoto.subtitle}
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Botão Próxima Foto */}
-            <button
-              type="button"
-              onClick={nextPhoto}
-              aria-label="Próxima foto deste projeto (seta direita)"
-              className="absolute right-2 sm:right-4 z-20 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 hover:border-white flex items-center justify-center text-white transition-all backdrop-blur-md shadow-2xl"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
-
-          {/* Barra de Informações & Miniaturas da Casa Selecionada */}
-          <div className="max-w-7xl w-full mx-auto border-t border-white/10 pt-4 flex flex-col lg:flex-row items-center justify-between gap-4">
-            <div className="flex flex-col gap-1 max-w-md">
-              <div className="flex items-center gap-2 text-sm text-white/80">
-                <span className="flex items-center gap-1.5 px-2.5 py-0.5 bg-white/5 border border-white/10 text-xs font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-400" />
-                  {activeObra.location}
-                </span>
-                <span className="flex items-center gap-1.5 px-2.5 py-0.5 bg-white/5 border border-white/10 text-xs font-medium">
-                  <Ruler className="w-3.5 h-3.5 text-neutral-400" />
-                  {activeObra.metragem}
-                </span>
+            {/* Barra Inferior com Miniaturas e Ação Direta */}
+            <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#0f1115] flex items-center justify-between gap-4 shrink-0">
+              {/* Miniaturas de fotos desta obra */}
+              <div className="flex items-center gap-2 overflow-x-auto max-w-full py-0.5">
+                {activeObra.photos.map((photo, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSelectedPhotoIndex(idx)}
+                    className={`relative w-14 h-9 sm:w-16 sm:h-11 rounded-sm overflow-hidden shrink-0 border transition-all cursor-pointer ${
+                      selectedPhotoIndex === idx
+                        ? 'border-white ring-2 ring-white/40 scale-105'
+                        : 'border-white/15 opacity-50 hover:opacity-100'
+                    }`}
+                    title={photo.title}
+                  >
+                    <Image src={photo.url} alt={photo.title} fill className="object-cover" />
+                  </button>
+                ))}
               </div>
-              <p className="text-xs text-neutral-400 leading-relaxed font-light hidden sm:block">
-                {activeObra.descricao}
-              </p>
-            </div>
 
-            {/* Miniaturas de Fotos desta Residência */}
-            <div className="flex items-center gap-2 overflow-x-auto max-w-full py-1">
-              {activeObra.photos.map((photo, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSelectedPhotoIndex(idx)}
-                  className={`relative w-16 h-11 sm:w-20 sm:h-13 rounded-sm overflow-hidden shrink-0 border transition-all ${
-                    selectedPhotoIndex === idx
-                      ? 'border-white ring-2 ring-white/40 scale-105'
-                      : 'border-white/20 opacity-60 hover:opacity-100'
-                  }`}
-                  title={photo.title}
-                >
-                  <Image src={photo.url} alt={photo.title} fill className="object-cover" />
-                  <span className="absolute bottom-0 right-0 bg-black/70 px-1 text-[9px] text-white tabular-nums">
-                    0{idx + 1}
-                  </span>
-                </button>
-              ))}
+              {/* Ação Direta */}
+              <a
+                href="#analise"
+                onClick={() => setSelectedObraIndex(null)}
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0"
+              >
+                <span>Orçamento Deste Padrão</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
-
-            {/* Ação Direta para o Projeto */}
-            <a
-              href="#analise"
-              onClick={() => setSelectedObraIndex(null)}
-              className="px-5 py-2.5 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider transition-colors shrink-0 flex items-center gap-2"
-            >
-              <span>Solicitar Orçamento Deste Padrão</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
         </div>
       )}
