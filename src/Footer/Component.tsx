@@ -1,6 +1,6 @@
 import React from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
+import { Logo } from '@/components/Logo/Logo'
 
 export async function Footer() {
   return (
@@ -9,16 +9,8 @@ export async function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Col 1: Logo */}
           <div className="flex flex-col">
-            <Link href="/" className="inline-block mb-4">
-              <div className="relative w-14 h-14 rounded-sm overflow-hidden bg-white/5 border border-white/10">
-                <Image
-                  alt="DJG Engenharia"
-                  src="/images/stitch/footer_logo.png"
-                  fill
-                  className="object-contain p-1"
-                  sizes="56px"
-                />
-              </div>
+            <Link href="/" className="inline-block mb-4" aria-label="DJG Engenharia — Início">
+              <Logo priority="auto" />
             </Link>
             <p className="text-xs text-neutral-400 leading-relaxed font-light">
               Do projeto à realidade: construções residenciais com rigor técnico e diretoria presente no canteiro em Palmas - TO.
