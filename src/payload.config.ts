@@ -4,6 +4,7 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
+import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -19,7 +20,15 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
+    meta: {
+      titleSuffix: ' — DJG Studio',
+      icons: [{ rel: 'icon', url: '/favicon.ico' }],
+    },
     components: {
+      graphics: {
+        Logo: '@/components/Graphics/Logo',
+        Icon: '@/components/Graphics/Icon',
+      },
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
@@ -59,6 +68,15 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL,
+      // Blindagem de conexão DB (Item 3): Exige SSL em produção remota, mantendo compatibilidade com Postgres local
+      ssl:
+        process.env.DATABASE_SSL === 'true' ||
+        (process.env.NODE_ENV === 'production' &&
+          Boolean(process.env.DATABASE_URL) &&
+          !process.env.DATABASE_URL?.includes('localhost') &&
+          !process.env.DATABASE_URL?.includes('127.0.0.1'))
+          ? { rejectUnauthorized: false }
+          : false,
     },
   }),
   collections: [
@@ -67,6 +85,7 @@ export default buildConfig({
     Media,
     Categories,
     Users,
+    Leads,
   ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
@@ -76,7 +95,10 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   upload: {
-    // sharp is used automatically when the 'sharp' package is installed
+    // Item 16: Limite global de upload de 5MB para evitar sobrecarga de memória e disco
+    limits: {
+      fileSize: 5000000,
+    },
   },
   jobs: {
     access: {

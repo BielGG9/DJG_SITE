@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, AlertCircle, X, ShieldCheck } from 'lucide-react'
 
 export const OrcamentoForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -12,42 +12,73 @@ export const OrcamentoForm: React.FC = () => {
     faseObra: '',
   })
 
+  const [projetoReferencia, setProjetoReferencia] = useState<string>('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [whatsappGeneratedUrl, setWhatsappGeneratedUrl] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const whatsappBaseNumber = '5563999464338'
-  const defaultWhatsappUrl =
-    `https://wa.me/${whatsappBaseNumber}?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20de%20projeto%20com%20a%20diretoria%20da%20DJG.`
+  const whatsappDirectNumber = '5563999464338'
+  const directWhatsappUrl =
+    `https://wa.me/${whatsappDirectNumber}?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20de%20projeto%20com%20a%20diretoria%20da%20DJG.`
 
-  const generateWhatsAppUrl = (data: typeof formData) => {
-    const lines = [
-      'Olá! Gostaria de solicitar uma análise técnica de viabilidade com a diretoria da DJG Engenharia.',
-      '',
-      '*Dados da Solicitação:*',
-      `• *Nome:* ${data.nome.trim()}`,
-      `• *WhatsApp:* ${data.whatsapp.trim()}`,
-      `• *Condomínio / Lote:* ${data.condominio.trim()}`,
-      `• *Fase da Obra:* ${data.faseObra || 'Não informada'}`,
-    ]
-
-    return `https://wa.me/${whatsappBaseNumber}?text=${encodeURIComponent(lines.join('\n'))}`
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    const url = generateWhatsAppUrl(formData)
-    setWhatsappGeneratedUrl(url)
-
-    // Redireciona para o WhatsApp com os dados preenchidos
-    if (typeof window !== 'undefined') {
-      window.open(url, '_blank', 'noopener,noreferrer')
+  // Escuta seleção de projeto a partir do modal de fotos
+  useEffect(() => {
+    const handleSetProjeto = (e: any) => {
+      if (e.detail?.projeto) {
+        setProjetoReferencia(e.detail.projeto)
+        if (e.detail.condominio) {
+          setFormData((prev) => ({
+            ...prev,
+            condominio: prev.condominio || `${e.detail.condominio} (Padrão ${e.detail.projeto})`,
+          }))
+        }
+      }
     }
 
-    setIsSubmitting(false)
-    setSubmitted(true)
+    window.addEventListener('djg:selecionar-projeto', handleSetProjeto)
+
+    // Suporte a parâmetro de URL ?projeto=...
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const p = params.get('projeto')
+      if (p) setProjetoReferencia(p)
+    }
+
+    return () => {
+      window.removeEventListener('djg:selecionar-projeto', handleSetProjeto)
+    }
+  }, [])
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setErrorMessage('')
+
+    try {
+      const res = await fetch('/api/solicitar-analise', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: formData.nome,
+          whatsapp: formData.whatsapp,
+          condominio: formData.condominio,
+          faseObra: formData.faseObra,
+          projetoReferencia: projetoReferencia || undefined,
+        }),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Não foi possível registrar os dados.')
+      }
+
+      setSubmitted(true)
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Erro ao conectar com os servidores. Tente novamente.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -75,18 +106,21 @@ export const OrcamentoForm: React.FC = () => {
                 Análise Técnica e Viabilidade do seu Projeto
               </h2>
               <p className="text-sm text-neutral-400 leading-relaxed font-light">
-                Receba um diagnóstico de viabilidade executiva e estimativa orçamentária detalhada diretamente com a diretoria de engenharia em até 24h úteis.
+                Preencha seus dados para receber um diagnóstico de viabilidade executiva e estimativa orçamentária detalhada com a nossa diretoria de engenharia em até 24h úteis.
               </p>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col gap-3">
+              <span className="text-xs text-neutral-400 font-light">
+                Prefere conversar diretamente sem preencher formulário?
+              </span>
               <a
-                className="inline-flex items-center gap-3 px-5 py-3 bg-white/5 hover:bg-white/10 text-white text-xs font-medium uppercase tracking-wider transition-colors border border-white/15 focus-visible:ring-2 focus-visible:ring-white"
-                href={defaultWhatsappUrl}
+                className="inline-flex items-center gap-3 px-5 py-3 bg-white/5 hover:bg-white/10 text-white text-xs font-medium uppercase tracking-wider transition-colors border border-white/15 focus-visible:ring-2 focus-visible:ring-white w-max"
+                href={directWhatsappUrl}
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <span>Falar no WhatsApp: (63) 99946-4338</span>
+                <span>Falar Direto no WhatsApp: (63) 99946-4338</span>
               </a>
             </div>
           </div>
@@ -97,28 +131,64 @@ export const OrcamentoForm: React.FC = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className="text-center py-8 space-y-4"
+                className="text-center py-8 space-y-4 animate-in fade-in duration-300"
               >
-                <CheckCircle2 className="w-12 h-12 text-white mx-auto" aria-hidden="true" />
+                <div className="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto text-white">
+                  <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
+                </div>
                 <h3 className="font-headline text-xl font-medium text-white">
-                  Solicitação Pronta para Envio
+                  Solicitação Recebida com Sucesso!
                 </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed max-w-sm mx-auto font-light">
-                  Os dados do seu projeto foram estruturados para atendimento direto com os diretores de engenharia da DJG.
+                <p className="text-sm text-neutral-300 leading-relaxed max-w-sm mx-auto font-light">
+                  Obrigado, <strong className="text-white font-medium">{formData.nome}</strong>. Os detalhes do seu projeto foram registrados diretamente no sistema da diretoria de engenharia da DJG.
+                </p>
+                <div className="p-3 bg-white/5 border border-white/10 text-xs text-neutral-300 flex items-center justify-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-neutral-400 shrink-0" />
+                  <span>Entraremos em contato no WhatsApp: <strong className="text-white font-mono">{formData.whatsapp}</strong></span>
+                </div>
+                <p className="text-[11px] text-neutral-400 font-light">
+                  Prazo de resposta técnica: até 24h úteis.
                 </p>
                 <div className="pt-2">
-                  <a
-                    href={whatsappGeneratedUrl || defaultWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false)
+                      setFormData({ nome: '', whatsapp: '', condominio: '', faseObra: '' })
+                      setProjetoReferencia('')
+                    }}
+                    className="text-xs text-neutral-400 hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
                   >
-                    <span>Abrir no WhatsApp</span>
-                  </a>
+                    Enviar outra solicitação
+                  </button>
                 </div>
               </div>
             ) : (
               <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                {/* Badge opcional de projeto de referência */}
+                {projetoReferencia && (
+                  <div className="flex items-center justify-between px-3 py-1.5 bg-white/5 border border-white/15 text-xs text-neutral-300">
+                    <span className="truncate">
+                      Padrão de referência: <strong className="text-white">{projetoReferencia}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setProjetoReferencia('')}
+                      className="text-neutral-400 hover:text-white ml-2 cursor-pointer"
+                      title="Remover referência"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                {errorMessage && (
+                  <div className="flex items-center gap-2 p-3 bg-red-950/40 border border-red-500/30 text-red-200 text-xs">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
                 <div className="flex flex-col gap-1.5">
                   <label
                     className="text-[0.7rem] uppercase tracking-wider text-neutral-400 font-medium"
@@ -144,7 +214,7 @@ export const OrcamentoForm: React.FC = () => {
                     className="text-[0.7rem] uppercase tracking-wider text-neutral-400 font-medium"
                     htmlFor="whatsapp"
                   >
-                    WhatsApp / Telefone
+                    WhatsApp / Telefone para Contato
                   </label>
                   <input
                     className="w-full h-11 px-3.5 bg-[#14171d] border border-white/15 text-white text-sm focus:border-white focus:outline-none transition-colors"
@@ -222,7 +292,7 @@ export const OrcamentoForm: React.FC = () => {
                   disabled={isSubmitting}
                 >
                   <span>
-                    {isSubmitting ? 'Preparando...' : 'Solicitar Análise Técnica'}
+                    {isSubmitting ? 'Registrando Solicitação...' : 'Enviar Solicitação de Análise'}
                   </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>

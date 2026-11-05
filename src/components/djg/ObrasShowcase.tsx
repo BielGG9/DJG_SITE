@@ -269,6 +269,33 @@ export const ObrasShowcase: React.FC = () => {
     })
   }, [obrasEntregues.length])
 
+  const generateProjectWhatsAppUrl = (obra: ObraItem, photo?: ObraPhoto | null) => {
+    const whatsappBase = '5563999464338'
+    const photoContext = photo ? ` (Ref. Visual: ${photo.title})` : ''
+    const msg = `Olá! Estive no site da DJG Engenharia e me encantei com a *${obra.title}* (${obra.location} • ${obra.metragem})${photoContext}.\n\nGostaria de solicitar uma análise técnica e estimativa orçamentária para construir nesse mesmo padrão de acabamento.`
+    return `https://wa.me/${whatsappBase}?text=${encodeURIComponent(msg)}`
+  }
+
+  const handleSelectProjectForForm = (obra: ObraItem) => {
+    setSelectedObraIndex(null)
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('djg:selecionar-projeto', {
+          detail: {
+            projeto: obra.title,
+            condominio: obra.location,
+          },
+        })
+      )
+      setTimeout(() => {
+        const target = document.getElementById('analise')
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' })
+        }
+      }, 100)
+    }
+  }
+
   // Controles de teclado e bloqueio de scroll
   useEffect(() => {
     if (selectedObraIndex !== null) {
@@ -562,15 +589,35 @@ export const ObrasShowcase: React.FC = () => {
                 ))}
               </div>
 
-              {/* Ação Direta */}
-              <a
-                href="#analise"
-                onClick={() => setSelectedObraIndex(null)}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0"
-              >
-                <span>Orçamento Deste Padrão</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              {/* Duas Opções Claras: WhatsApp Direto OU Preencher Análise no Site */}
+              <div className="flex items-center gap-2 shrink-0">
+                {/* Opção A: WhatsApp com Mensagem Parametrizada da Obra */}
+                <a
+                  href={generateProjectWhatsAppUrl(activeObra, currentPhoto)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-all shadow-lg shrink-0 cursor-pointer"
+                  title="Falar no WhatsApp sobre esta residência"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M12.031 2C6.495 2 2 6.494 2 12.029c0 1.954.557 3.864 1.614 5.518L2 22l4.613-1.579a9.97 9.97 0 005.418 1.579h.004c5.535 0 10.029-4.495 10.029-10.03 0-2.68-1.043-5.197-2.937-7.091A9.957 9.957 0 0012.031 2zm0 18.36a8.318 8.318 0 01-4.242-1.16l-.304-.18-3.155 1.08.846-3.076-.198-.315a8.314 8.314 0 01-1.278-4.38c0-4.604 3.746-8.35 8.353-8.35a8.293 8.293 0 015.908 2.447 8.296 8.296 0 012.443 5.903c0 4.605-3.748 8.35-8.351 8.35zm4.577-6.242c-.251-.126-1.483-.732-1.713-.815-.23-.084-.397-.126-.564.126-.168.251-.649.815-.796.983-.146.167-.293.188-.544.063-.251-.126-1.06-.391-2.02-1.246-.747-.666-1.252-1.489-1.398-1.74-.147-.251-.016-.387.11-.512.112-.113.251-.293.376-.439.126-.147.168-.251.251-.418.084-.168.042-.314-.021-.44-.063-.125-.565-1.36-.774-1.862-.204-.49-.412-.423-.565-.431l-.481-.008c-.168 0-.44.063-.67.314-.23.251-.879.858-.879 2.093s.9 2.428 1.025 2.595c.126.168 1.77 2.702 4.288 3.79.6.259 1.068.414 1.433.53.603.191 1.152.164 1.585.1 0.484-.072 1.483-.607 1.693-1.193.21-.586.21-1.088.147-1.193-.063-.105-.23-.168-.481-.293z" />
+                  </svg>
+                  <span className="hidden sm:inline">WhatsApp Deste Padrão</span>
+                  <span className="sm:hidden">WhatsApp</span>
+                </a>
+
+                {/* Opção B: Preencher Formulário com a Casa Pré-selecionada */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectProjectForForm(activeObra)}
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0 cursor-pointer"
+                  title="Preencher dados da análise técnica no site"
+                >
+                  <span className="hidden sm:inline">Preencher Análise</span>
+                  <span className="sm:hidden">Formulário</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
