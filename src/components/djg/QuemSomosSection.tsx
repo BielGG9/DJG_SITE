@@ -113,7 +113,7 @@ export const QuemSomosSection: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-headline text-lg font-bold text-white">DJG Engenharia</h3>
-                      <p className="text-xs text-[#fedeb2]">Tradição, Família & Rigor Técnico</p>
+                      <p className="text-xs text-[#ea580c]">Tradição, Família & Rigor Técnico</p>
                     </div>
                     <span className="px-2.5 py-1 text-[11px] font-semibold bg-[#ea580c]/20 text-[#ea580c] border border-[#ea580c]/30">
                       Palmas - TO
@@ -156,7 +156,7 @@ export const QuemSomosSection: React.FC = () => {
                 </div>
 
                 <div className="p-4 bg-white/5 border border-white/10">
-                  <Scale className="w-5 h-5 text-[#00b4d8] mb-2" aria-hidden="true" />
+                  <Scale className="w-5 h-5 text-[#ea580c] mb-2" aria-hidden="true" />
                   <h4 className="font-headline text-sm font-semibold text-white">
                     Custos Transparentes
                   </h4>
@@ -166,7 +166,7 @@ export const QuemSomosSection: React.FC = () => {
                 </div>
 
                 <div className="p-4 bg-white/5 border border-white/10">
-                  <ShieldCheck className="w-5 h-5 text-[#fedeb2] mb-2" aria-hidden="true" />
+                  <ShieldCheck className="w-5 h-5 text-[#ea580c] mb-2" aria-hidden="true" />
                   <h4 className="font-headline text-sm font-semibold text-white">
                     Conformidade ABNT
                   </h4>

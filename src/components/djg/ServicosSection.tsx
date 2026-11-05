@@ -77,7 +77,7 @@ export const ServicosSection: React.FC = () => {
                   <span className="font-headline text-3xl sm:text-4xl font-bold text-[#ea580c] tabular-nums">
                     {servico.num}
                   </span>
-                  <span className="text-[11px] font-semibold text-[#fedeb2] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-white/60 uppercase tracking-wider">
                     {servico.subtitle}
                   </span>
                 </div>
@@ -92,7 +92,7 @@ export const ServicosSection: React.FC = () => {
                 <div className="space-y-3 pt-4 border-t border-white/10">
                   {servico.itens.map((item, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
-                      <Check className="w-4 h-4 text-[#00b4d8] flex-shrink-0" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-[#ea580c] flex-shrink-0" aria-hidden="true" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -102,7 +102,7 @@ export const ServicosSection: React.FC = () => {
               <div className="pt-6 mt-6 border-t border-white/10">
                 <a
                   href="#analise"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ea580c] hover:text-[#fedeb2] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ea580c] hover:text-white transition-colors"
                 >
                   <span>Consultar viabilidade deste serviço</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
