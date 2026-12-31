@@ -16,7 +16,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
-import { Separator } from '@/components/ui/separator'
 
 export interface ObraPhoto {
   url: string
@@ -246,7 +245,6 @@ export const ObrasShowcase: React.FC = () => {
   }
 
   const photoCount = activeObra?.photos.length ?? 0
-  const obraCount = obrasEntregues.length
 
   const nextPhoto = () => {
     if (photoCount === 0) return
@@ -256,16 +254,6 @@ export const ObrasShowcase: React.FC = () => {
   const prevPhoto = () => {
     if (photoCount === 0) return
     setSelectedPhotoIndex((prev) => (prev - 1 + photoCount) % photoCount)
-  }
-
-  const nextObra = () => {
-    setSelectedObraIndex((prev) => (prev === null ? null : (prev + 1) % obraCount))
-    setSelectedPhotoIndex(0)
-  }
-
-  const prevObra = () => {
-    setSelectedObraIndex((prev) => (prev === null ? null : (prev - 1 + obraCount) % obraCount))
-    setSelectedPhotoIndex(0)
   }
 
   const generateProjectWhatsAppUrl = (obra: ObraItem, photo?: ObraPhoto | null) => {
@@ -482,32 +470,8 @@ export const ObrasShowcase: React.FC = () => {
                 </DialogDescription>
               </div>
 
-              {/* Controles de Navegação entre Obras e Fechar */}
+              {/* Contador de Fotos e Fechar */}
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                <div className="hidden md:flex items-center border border-white/10 bg-white/5 text-xs text-neutral-300 rounded-sm overflow-hidden">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={prevObra}
-                    className="h-7 rounded-none px-2.5 text-xs text-neutral-300 hover:bg-white/10 hover:text-white cursor-pointer"
-                    title="Obra anterior"
-                  >
-                    ← Anterior
-                  </Button>
-                  <Separator orientation="vertical" className="h-5 bg-white/10" />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={nextObra}
-                    className="h-7 rounded-none px-2.5 text-xs text-neutral-300 hover:bg-white/10 hover:text-white cursor-pointer"
-                    title="Próxima obra"
-                  >
-                    Próxima →
-                  </Button>
-                </div>
-
                 <span className="text-xs text-neutral-400 tabular-nums">
                   {selectedPhotoIndex + 1} / {activeObra.photos.length}
                 </span>
