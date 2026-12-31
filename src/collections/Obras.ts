@@ -1,6 +1,13 @@
 import type { CollectionConfig } from 'payload'
+import { revalidatePath } from 'next/cache'
 import { authenticated } from '../access/authenticated'
 import { anyone } from '../access/anyone'
+
+const revalidateHome = ({ req: { context } }: { req: { context: Record<string, unknown> } }) => {
+  if (!context.disableRevalidate) {
+    revalidatePath('/')
+  }
+}
 
 export const Obras: CollectionConfig = {
   slug: 'obras',
@@ -17,14 +24,13 @@ export const Obras: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'status', 'location', 'metragem', 'ordem', 'updatedAt'],
-    group: 'Vitrine & Portfólio',
-    description: 'Gerencie as obras exibidas no portfólio, canteiros ativos e memórias fotográficas da DJG.',
-    livePreview: {
-      url: () => {
-        const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
-        return `${serverUrl}/#obras`
-      },
-    },
+    group: 'Site & Portfólio',
+    description:
+      'Gerencie as obras entregues (vitrine principal) e os canteiros ativos em execução.',
+  },
+  hooks: {
+    afterChange: [revalidateHome],
+    afterDelete: [revalidateHome],
   },
   fields: [
     {
@@ -44,12 +50,49 @@ export const Obras: CollectionConfig = {
       defaultValue: 'entregue',
       label: 'Status da Obra',
       options: [
-        { label: '🏆 Obra Entregue (Vitrine Principal)', value: 'entregue' },
-        { label: '🚧 Canteiro Ativo (Em Execução)', value: 'em_andamento' },
+        { label: 'Obra Entregue (Vitrine Principal)', value: 'entregue' },
+        { label: 'Canteiro Ativo (Em Execução)', value: 'em_andamento' },
       ],
       admin: {
         description: 'Define em qual seção do site esta obra será apresentada.',
       },
+    },
+    {
+      type: 'row',
+      admin: {
+        condition: (data) => data?.status === 'em_andamento',
+      },
+      fields: [
+        {
+          name: 'fase',
+          type: 'select',
+          label: 'Fase Atual do Canteiro',
+          defaultValue: 'Estrutura',
+          options: [
+            { label: 'Fundação', value: 'Fundação' },
+            { label: 'Estrutura', value: 'Estrutura' },
+            { label: 'Cobertura', value: 'Cobertura' },
+            { label: 'Acabamento', value: 'Acabamento' },
+            { label: 'Entrega', value: 'Entrega' },
+          ],
+          admin: {
+            width: '50%',
+            description: 'Exibida no card da seção Canteiros Ativos.',
+          },
+        },
+        {
+          name: 'progresso',
+          type: 'number',
+          label: 'Progresso da Obra (%)',
+          min: 0,
+          max: 100,
+          defaultValue: 50,
+          admin: {
+            width: '50%',
+            description: 'Porcentagem de 0 a 100 exibida na barra de progresso.',
+          },
+        },
+      ],
     },
     {
       type: 'row',
@@ -81,11 +124,11 @@ export const Obras: CollectionConfig = {
     {
       name: 'conceito',
       type: 'text',
-      required: true,
       label: 'Conceito Arquitetônico',
       admin: {
+        condition: (data) => data?.status !== 'em_andamento',
         placeholder: 'Ex: Piscina em Balanço & Vista Lago, Concreto Aparente & Madeira Nobre',
-        description: 'Frase curta e marcante que resume os diferenciais estruturais da obra.',
+        description: 'Frase curta que resume os diferenciais estruturais da obra entregue.',
       },
     },
     {
@@ -93,31 +136,34 @@ export const Obras: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       required: true,
-      label: '📸 Foto de Capa (Card da Vitrine)',
+      label: 'Foto de Capa (Card da Vitrine)',
       admin: {
-        description: 'Foto principal da obra. É esta imagem que aparece nos cards da página inicial. Recomendado: imagem paisagem (proporção 16:9 ou 4:3) de alta qualidade.',
+        description:
+          'Foto principal da obra exibida nos cards da página inicial. Recomendado: horizontal (16:9 ou 4:3).',
       },
     },
     {
       name: 'descricao',
       type: 'textarea',
-      required: true,
       label: 'Memorial Descritivo / Resumo do Projeto',
       admin: {
-        placeholder: 'Descreva os materiais nobres, soluções técnicas, vãos livres e desafios executivos...',
-        description: 'Texto exibido no modal descritivo quando o visitante clica para saber mais sobre a obra.',
+        condition: (data) => data?.status !== 'em_andamento',
+        placeholder:
+          'Descreva os materiais nobres, soluções técnicas, vãos livres e desafios executivos...',
       },
     },
     {
       name: 'photos',
       type: 'array',
-      label: '🖼️ Álbum de Fotos & Detalhes Construtivos',
+      label: 'Álbum de Fotos & Detalhes Construtivos',
       labels: {
         singular: 'Foto do Álbum',
         plural: 'Fotos do Álbum',
       },
       admin: {
-        description: 'Adicione fotos em alta resolução para compor o carrossel / álbum em tela cheia desta obra.',
+        condition: (data) => data?.status !== 'em_andamento',
+        description:
+          'Adicione fotos em alta resolução para compor o carrossel em tela cheia desta obra.',
         initCollapsed: false,
       },
       fields: [

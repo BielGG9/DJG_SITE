@@ -10,6 +10,10 @@ const adminFieldAccess: FieldAccess = ({ req: { user } }) => {
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: {
+    singular: 'Usuário',
+    plural: 'Usuários',
+  },
   access: {
     admin: admins,
     create: admins,
@@ -20,7 +24,7 @@ export const Users: CollectionConfig = {
   admin: {
     defaultColumns: ['name', 'email', 'roles'],
     useAsTitle: 'name',
-    group: 'Configurações',
+    group: 'Comercial & Acesso',
     description: 'Gerencie os usuários e administradores com acesso a este painel.',
   },
   auth: {

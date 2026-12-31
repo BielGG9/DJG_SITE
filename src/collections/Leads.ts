@@ -17,7 +17,7 @@ export const Leads: CollectionConfig = {
   admin: {
     useAsTitle: 'nome',
     defaultColumns: ['nome', 'whatsapp', 'condominio', 'faseObra', 'status', 'createdAt'],
-    group: 'Comercial & Orçamentos',
+    group: 'Comercial & Acesso',
     description: 'Solicitações de análise e orçamentos enviados através do site.',
   },
   fields: [

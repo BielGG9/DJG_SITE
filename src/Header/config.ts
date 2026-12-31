@@ -5,8 +5,10 @@ import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
   slug: 'header',
+  label: 'Menu de Navegação',
   admin: {
-    group: 'Estrutura do Site',
+    group: 'Site & Portfólio',
+    description: 'Links exibidos no menu fullscreen do cabeçalho (se vazio, usa o menu padrão).',
   },
   access: {
     read: () => true,

@@ -110,10 +110,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'home-hero': HomeHero;
     header: Header;
     footer: Footer;
   };
   globalsSelect: {
+    'home-hero': HomeHeroSelect<false> | HomeHeroSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
@@ -152,7 +154,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Gerencie as obras exibidas no portfólio, canteiros ativos e memórias fotográficas da DJG.
+ * Gerencie as obras entregues (vitrine principal) e os canteiros ativos em execução.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "obras".
@@ -168,6 +170,14 @@ export interface Obra {
    */
   status: 'entregue' | 'em_andamento';
   /**
+   * Exibida no card da seção Canteiros Ativos.
+   */
+  fase?: ('Fundação' | 'Estrutura' | 'Cobertura' | 'Acabamento' | 'Entrega') | null;
+  /**
+   * Porcentagem de 0 a 100 exibida na barra de progresso.
+   */
+  progresso?: number | null;
+  /**
    * Nome do condomínio fechado ou setor em Palmas - TO.
    */
   location: string;
@@ -176,19 +186,16 @@ export interface Obra {
    */
   metragem: string;
   /**
-   * Frase curta e marcante que resume os diferenciais estruturais da obra.
+   * Frase curta que resume os diferenciais estruturais da obra entregue.
    */
-  conceito: string;
+  conceito?: string | null;
   /**
-   * Foto principal da obra. É esta imagem que aparece nos cards da página inicial. Recomendado: imagem paisagem (proporção 16:9 ou 4:3) de alta qualidade.
+   * Foto principal da obra exibida nos cards da página inicial. Recomendado: horizontal (16:9 ou 4:3).
    */
   coverImage: number | Media;
+  descricao?: string | null;
   /**
-   * Texto exibido no modal descritivo quando o visitante clica para saber mais sobre a obra.
-   */
-  descricao: string;
-  /**
-   * Adicione fotos em alta resolução para compor o carrossel / álbum em tela cheia desta obra.
+   * Adicione fotos em alta resolução para compor o carrossel em tela cheia desta obra.
    */
   photos?:
     | {
@@ -1135,6 +1142,8 @@ export interface PayloadMigration {
 export interface ObrasSelect<T extends boolean = true> {
   title?: T;
   status?: T;
+  fase?: T;
+  progresso?: T;
   location?: T;
   metragem?: T;
   conceito?: T;
@@ -1746,6 +1755,30 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Edite a foto panorâmica de abertura, os textos principais e os indicadores do topo do site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero".
+ */
+export interface HomeHero {
+  id: number;
+  /**
+   * Imagem principal exibida no topo do site. Recomendado: horizontal em alta resolução (1920×1080 px). Se vazio, usa a imagem padrão da DJG.
+   */
+  backgroundImage?: (number | null) | Media;
+  headline?: string | null;
+  headlineSecondary?: string | null;
+  subtitle?: string | null;
+  stat1Value?: string | null;
+  stat1Label?: string | null;
+  stat2Value?: string | null;
+  stat2Label?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Links exibidos no menu fullscreen do cabeçalho (se vazio, usa o menu padrão).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
@@ -1802,6 +1835,23 @@ export interface Footer {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero_select".
+ */
+export interface HomeHeroSelect<T extends boolean = true> {
+  backgroundImage?: T;
+  headline?: T;
+  headlineSecondary?: T;
+  subtitle?: T;
+  stat1Value?: T;
+  stat1Label?: T;
+  stat2Value?: T;
+  stat2Label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

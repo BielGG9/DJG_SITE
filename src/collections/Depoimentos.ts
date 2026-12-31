@@ -1,6 +1,13 @@
 import type { CollectionConfig } from 'payload'
+import { revalidatePath } from 'next/cache'
 import { authenticated } from '../access/authenticated'
 import { anyone } from '../access/anyone'
+
+const revalidateHome = ({ req: { context } }: { req: { context: Record<string, unknown> } }) => {
+  if (!context.disableRevalidate) {
+    revalidatePath('/')
+  }
+}
 
 export const Depoimentos: CollectionConfig = {
   slug: 'depoimentos',
@@ -17,8 +24,12 @@ export const Depoimentos: CollectionConfig = {
   admin: {
     useAsTitle: 'nome',
     defaultColumns: ['nome', 'local', 'ordem', 'updatedAt'],
-    group: 'Vitrine & Portfólio',
+    group: 'Site & Portfólio',
     description: 'Gerencie os depoimentos e avaliações de proprietários exibidos na página inicial.',
+  },
+  hooks: {
+    afterChange: [revalidateHome],
+    afterDelete: [revalidateHome],
   },
   fields: [
     {
