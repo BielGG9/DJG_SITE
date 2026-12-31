@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      payload:
+        patterns:
+          - 'payload'
+          - '@payloadcms/*'
+      radix:
+        patterns:
+          - '@radix-ui/*'
+      tailwind:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+      next:
+        patterns:
+          - 'next'
+          - 'eslint-config-next'
+    ignore:
+      # Mantidos fora até haver suporte confirmado de Payload/Next
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: graphql
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
