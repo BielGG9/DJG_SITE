@@ -55,6 +55,7 @@ export const Pages: CollectionConfig = {
         req,
       }),
     useAsTitle: 'title',
+    group: 'Estrutura do Site',
   },
   fields: [
     {

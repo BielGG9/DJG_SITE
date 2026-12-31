@@ -50,6 +50,7 @@ export const Posts: CollectionConfig = {
     },
   },
   admin: {
+    hidden: true,
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>

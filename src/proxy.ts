@@ -53,7 +53,7 @@ function checkRateLimit(
   return { allowed: true, remaining: limit - record.count }
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
 
   // Aplica rate limiting em rotas de API e submissão

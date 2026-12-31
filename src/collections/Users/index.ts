@@ -20,6 +20,8 @@ export const Users: CollectionConfig = {
   admin: {
     defaultColumns: ['name', 'email', 'roles'],
     useAsTitle: 'name',
+    group: 'Configurações',
+    description: 'Gerencie os usuários e administradores com acesso a este painel.',
   },
   auth: {
     // Item 11: Rate Limiting & Proteção contra Força Bruta

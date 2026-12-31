@@ -4,8 +4,10 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
+import { Depoimentos } from './collections/Depoimentos'
 import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
+import { Obras } from './collections/Obras'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
@@ -80,12 +82,14 @@ export default buildConfig({
     },
   }),
   collections: [
+    Obras,
+    Depoimentos,
+    Leads,
+    Media,
     Pages,
     Posts,
-    Media,
     Categories,
     Users,
-    Leads,
   ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
