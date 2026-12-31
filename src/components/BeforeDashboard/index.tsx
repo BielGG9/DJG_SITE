@@ -234,7 +234,7 @@ export default async function BeforeDashboard() {
               É a imagem principal que chama a atenção do cliente na grade de obras da página inicial.
             </p>
             <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Campo "Foto de Capa" em Obras & Residências</span>
+              <span><strong>Onde cadastrar:</strong> Campo &quot;Foto de Capa&quot; em Obras & Residências</span>
               <span><strong>Formato ideal:</strong> Horizontal (16:9 ou 4:3), mín. 1200×800 px</span>
             </div>
           </div>
@@ -256,10 +256,10 @@ export default async function BeforeDashboard() {
             </div>
             <h3 className="djg-guide-card__title">Álbum de Fotos da Residência</h3>
             <p className="djg-guide-card__desc">
-              Fotos que o visitante navega ao clicar no botão "Memorial Fotográfico" da obra (fachada, living, gourmet).
+              Fotos que o visitante navega ao clicar no botão &quot;Memorial Fotográfico&quot; da obra (fachada, living, gourmet).
             </p>
             <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Lista "Álbum de Fotos" dentro de cada Obra</span>
+              <span><strong>Onde cadastrar:</strong> Lista &quot;Álbum de Fotos&quot; dentro de cada Obra</span>
               <span><strong>Formato ideal:</strong> Alta resolução (1920×1080 px ou superior)</span>
             </div>
           </div>
@@ -283,7 +283,7 @@ export default async function BeforeDashboard() {
               Foto que ocupa toda a tela inicial do site, com gradiente sóbrio que valoriza o impacto arquitetônico.
             </p>
             <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Categoria "Banners & Capas" em Mídias</span>
+              <span><strong>Onde cadastrar:</strong> Categoria &quot;Banners & Capas&quot; em Mídias</span>
               <span><strong>Formato ideal:</strong> Panorâmico (1920×1080 px ou 2560 px)</span>
             </div>
           </div>

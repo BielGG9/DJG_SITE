@@ -36,6 +36,7 @@ export const OrcamentoForm: React.FC = () => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
       const p = params.get('projeto')
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- parâmetro de URL só é lido no cliente após a montagem
       if (p) setProjetoReferencia(p)
     }
 

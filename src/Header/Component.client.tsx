@@ -13,8 +13,7 @@ interface HeaderClientProps {
 }
 
 export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
-  const [theme, setTheme] = useState<string | null>(null)
-  const { headerTheme, setHeaderTheme } = useHeaderTheme()
+  const { setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
 
@@ -22,11 +21,6 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
     setHeaderTheme(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
-
-  useEffect(() => {
-    if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [headerTheme])
 
   useEffect(() => {
     const handleScroll = () => {

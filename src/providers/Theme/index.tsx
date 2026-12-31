@@ -48,6 +48,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     document.documentElement.setAttribute('data-theme', themeToSet)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- leitura de localStorage/media query só é possível após a montagem (evita hydration mismatch)
     setThemeState(themeToSet)
   }, [])
 

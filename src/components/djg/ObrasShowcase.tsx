@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import {
   ArrowUpRight,
@@ -241,33 +241,28 @@ export const ObrasShowcase: React.FC = () => {
     setSelectedPhotoIndex(0)
   }
 
-  const nextPhoto = useCallback(() => {
-    if (!activeObra) return
-    setSelectedPhotoIndex((prev) => (prev + 1) % activeObra.photos.length)
-  }, [activeObra])
+  const photoCount = activeObra?.photos.length ?? 0
+  const obraCount = obrasEntregues.length
 
-  const prevPhoto = useCallback(() => {
-    if (!activeObra) return
-    setSelectedPhotoIndex((prev) => (prev - 1 + activeObra.photos.length) % activeObra.photos.length)
-  }, [activeObra])
+  const nextPhoto = () => {
+    if (photoCount === 0) return
+    setSelectedPhotoIndex((prev) => (prev + 1) % photoCount)
+  }
 
-  const nextObra = useCallback(() => {
-    setSelectedObraIndex((prev) => {
-      if (prev === null) return null
-      const nextIndex = (prev + 1) % obrasEntregues.length
-      setSelectedPhotoIndex(0)
-      return nextIndex
-    })
-  }, [obrasEntregues.length])
+  const prevPhoto = () => {
+    if (photoCount === 0) return
+    setSelectedPhotoIndex((prev) => (prev - 1 + photoCount) % photoCount)
+  }
 
-  const prevObra = useCallback(() => {
-    setSelectedObraIndex((prev) => {
-      if (prev === null) return null
-      const prevIndex = (prev - 1 + obrasEntregues.length) % obrasEntregues.length
-      setSelectedPhotoIndex(0)
-      return prevIndex
-    })
-  }, [obrasEntregues.length])
+  const nextObra = () => {
+    setSelectedObraIndex((prev) => (prev === null ? null : (prev + 1) % obraCount))
+    setSelectedPhotoIndex(0)
+  }
+
+  const prevObra = () => {
+    setSelectedObraIndex((prev) => (prev === null ? null : (prev - 1 + obraCount) % obraCount))
+    setSelectedPhotoIndex(0)
+  }
 
   const generateProjectWhatsAppUrl = (obra: ObraItem, photo?: ObraPhoto | null) => {
     const whatsappBase = '5563992651933'
@@ -302,8 +297,9 @@ export const ObrasShowcase: React.FC = () => {
       document.body.style.overflow = 'hidden'
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Escape') setSelectedObraIndex(null)
-        if (e.key === 'ArrowRight') nextPhoto()
-        if (e.key === 'ArrowLeft') prevPhoto()
+        if (photoCount === 0) return
+        if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev + 1) % photoCount)
+        if (e.key === 'ArrowLeft') setSelectedPhotoIndex((prev) => (prev - 1 + photoCount) % photoCount)
       }
       window.addEventListener('keydown', handleKeyDown)
       return () => {
@@ -313,7 +309,7 @@ export const ObrasShowcase: React.FC = () => {
     } else {
       document.body.style.overflow = ''
     }
-  }, [selectedObraIndex, nextPhoto, prevPhoto])
+  }, [selectedObraIndex, photoCount])
 
   const canteirosAtivos = [
     {

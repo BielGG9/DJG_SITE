@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
@@ -10,12 +10,12 @@ import { Logo } from '@/components/Logo/Logo'
 
 export const HeaderNav: React.FC<{ data: HeaderType | null }> = ({ data }) => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
   const navItems = data?.navItems || []
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   // Bloqueia o scroll da página enquanto o menu imersivo estiver aberto
   useEffect(() => {
@@ -64,14 +64,14 @@ export const HeaderNav: React.FC<{ data: HeaderType | null }> = ({ data }) => {
     <>
       <div className="flex items-center gap-3 sm:gap-5">
         {/* CTA rápido e discreto */}
-        <a
+        <Link
           href="/#analise"
           onClick={(e) => handleLinkClick(e, '/#analise')}
           className="hidden sm:inline-flex items-center gap-2 px-4 py-2 border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white text-xs font-medium uppercase tracking-wider transition-all backdrop-blur-sm cursor-pointer"
         >
           <span>Solicitar Análise</span>
           <ArrowRight className="w-3.5 h-3.5 text-neutral-400" aria-hidden="true" />
-        </a>
+        </Link>
 
         {/* Botão de Menu Imersivo */}
         <button
@@ -206,14 +206,14 @@ export const HeaderNav: React.FC<{ data: HeaderType | null }> = ({ data }) => {
                 </div>
 
                 <div className="pt-4">
-                  <a
+                  <Link
                     href="/#analise"
                     onClick={(e) => handleLinkClick(e, '/#analise')}
                     className="inline-flex w-full items-center justify-center gap-3 px-6 py-4 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer"
                   >
                     <span>Solicitar Análise de Projeto</span>
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
