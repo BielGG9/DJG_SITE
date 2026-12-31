@@ -26,3 +26,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **No Broken Commits**: Never commit broken, unvalidated, or failing code. If a check fails, resolve it before committing.
 - **Conventional Commits**: Commit messages must adhere to Conventional Commits: `<type>(<scope>): <concise description>` (e.g. `feat: ...`, `fix: ...`, `refactor: ...`, `chore: ...`).
 
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
