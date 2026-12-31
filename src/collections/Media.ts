@@ -22,6 +22,8 @@ export const Media: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['filename', 'category', 'alt', 'filesize', 'updatedAt'],
+    group: 'Vitrine & Portfólio',
+    description: 'Biblioteca geral de fotografias arquitetônicas, plantas e arquivos do site.',
   },
   access: {
     create: authenticated,
