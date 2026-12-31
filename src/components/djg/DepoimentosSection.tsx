@@ -2,11 +2,19 @@
 
 import React from 'react'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 
-const depoimentos = [
+export interface DepoimentoItem {
+  nome: string
+  iniciais: string
+  condominio: string
+  texto: string
+  fotoUrl?: string | null
+}
+
+const defaultDepoimentos: DepoimentoItem[] = [
   {
     nome: 'Mariana',
     iniciais: 'M',
@@ -30,7 +38,12 @@ const depoimentos = [
   },
 ]
 
-export const DepoimentosSection: React.FC = () => {
+export const DepoimentosSection: React.FC<{ depoimentosFromCMS?: DepoimentoItem[] }> = ({
+  depoimentosFromCMS,
+}) => {
+  const depoimentos =
+    depoimentosFromCMS && depoimentosFromCMS.length > 0 ? depoimentosFromCMS : defaultDepoimentos
+
   return (
     <section
       className="w-full bg-[#0c0d10] text-[#f4f4f5] py-20 border-b border-white/10"
@@ -52,9 +65,9 @@ export const DepoimentosSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {depoimentos.map((dep) => (
+          {depoimentos.map((dep, idx) => (
             <Card
-              key={dep.nome}
+              key={`${dep.nome}-${idx}`}
               className="rounded-none bg-[#14171d] border-white/10 text-[#f4f4f5] flex flex-col justify-between hover:border-white/25 transition-colors shadow-none"
             >
               <CardContent className="p-6 pb-4">
@@ -66,6 +79,7 @@ export const DepoimentosSection: React.FC = () => {
                 <Separator className="bg-white/10" />
                 <div className="flex items-center gap-3">
                   <Avatar className="size-8">
+                    {dep.fotoUrl && <AvatarImage src={dep.fotoUrl} alt={dep.nome} />}
                     <AvatarFallback className="bg-white/10 text-white text-xs font-medium">
                       {dep.iniciais}
                     </AvatarFallback>

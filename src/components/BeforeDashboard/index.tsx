@@ -9,13 +9,11 @@ import {
   Sparkles,
   Upload,
   ArrowRight,
-  Database,
   Home,
   MessageSquare,
   Briefcase,
-  Compass,
+  LayoutTemplate,
 } from 'lucide-react'
-import { SeedButton } from './SeedButton'
 import './index.css'
 
 function formatBytes(bytes?: number | null): string {
@@ -24,6 +22,14 @@ function formatBytes(bytes?: number | null): string {
   const sizes = ['B', 'KB', 'MB', 'GB']
   const i = Math.floor(Math.log(bytes) / Math.log(k))
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`
+}
+
+const LEAD_STATUS_LABELS: Record<string, string> = {
+  novo: 'Novo',
+  em_contato: 'Em contato',
+  proposta_enviada: 'Proposta enviada',
+  fechado: 'Fechado',
+  arquivado: 'Arquivado',
 }
 
 export default async function BeforeDashboard() {
@@ -38,47 +44,65 @@ export default async function BeforeDashboard() {
     url?: string | null
     thumbnailURL?: string | null
     filesize?: number | null
+  }> = []
+  let recentLeads: Array<{
+    id: string | number
+    nome: string
+    condominio: string
+    faseObra: string
+    status?: string | null
     createdAt?: string | null
   }> = []
 
   try {
     const payload = await getPayload({ config: configPromise })
-    const [mediaRes, obrasRes, leadsRes, depoimentosRes] = await Promise.all([
-      payload.count({ collection: 'media' }).catch(() => ({ totalDocs: 0 })),
-      payload.count({ collection: 'obras' }).catch(() => ({ totalDocs: 0 })),
-      payload.count({ collection: 'leads' }).catch(() => ({ totalDocs: 0 })),
-      payload.count({ collection: 'depoimentos' }).catch(() => ({ totalDocs: 0 })),
-    ])
+    const [mediaRes, obrasRes, leadsRes, depoimentosRes, recentMediaRes, recentLeadsRes] =
+      await Promise.all([
+        payload.count({ collection: 'media' }).catch(() => ({ totalDocs: 0 })),
+        payload.count({ collection: 'obras' }).catch(() => ({ totalDocs: 0 })),
+        payload.count({ collection: 'leads' }).catch(() => ({ totalDocs: 0 })),
+        payload.count({ collection: 'depoimentos' }).catch(() => ({ totalDocs: 0 })),
+        payload
+          .find({
+            collection: 'media',
+            limit: 6,
+            sort: '-createdAt',
+            overrideAccess: true,
+          })
+          .catch(() => ({ docs: [] })),
+        payload
+          .find({
+            collection: 'leads',
+            limit: 5,
+            sort: '-createdAt',
+            overrideAccess: true,
+          })
+          .catch(() => ({ docs: [] })),
+      ])
 
     mediaCount = mediaRes.totalDocs
     obrasCount = obrasRes.totalDocs
     leadsCount = leadsRes.totalDocs
     depoimentosCount = depoimentosRes.totalDocs
-
-    const recent = await payload.find({
-      collection: 'media',
-      limit: 6,
-      sort: '-createdAt',
-      overrideAccess: true,
-    }).catch(() => ({ docs: [] }))
-
-    recentMedia = (recent.docs as typeof recentMedia) || []
+    recentMedia = (recentMediaRes.docs as typeof recentMedia) || []
+    recentLeads = (recentLeadsRes.docs as typeof recentLeads) || []
   } catch {
     // Fallback gracioso se o banco estiver indisponível temporariamente
   }
 
   return (
     <div className="djg-dashboard">
-      {/* Top Banner / Header do Studio */}
+      {/* Cabeçalho compacto com ações diretas */}
       <header className="djg-header">
         <div className="djg-header__info">
           <div className="djg-header__badge">
             <span className="djg-badge-pulse" />
-            <span>DJG Engenharia — Painel Exclusivo</span>
+            <span>DJG Engenharia — Painel Administrativo</span>
           </div>
-          <h1 className="djg-header__title">Central do Portfólio & Obras</h1>
+          <h1 className="djg-header__title">Central do Site &amp; Portfólio</h1>
           <p className="djg-header__subtitle">
-            Gerencie as residências da vitrine, fotos de canteiros ativos, depoimentos e orçamentos recebidos.
+            Obras, canteiros ativos, depoimentos, topo do site e solicitações de orçamento — tudo
+            publicado diretamente na página inicial.
           </p>
         </div>
 
@@ -89,19 +113,22 @@ export default async function BeforeDashboard() {
             rel="noopener noreferrer"
             className="djg-btn djg-btn--outline"
           >
-            <span>Ver Site ao Vivo</span>
+            <span>Ver Site</span>
             <ExternalLink size={15} />
           </a>
+          <Link href="/admin/globals/home-hero" className="djg-btn djg-btn--outline">
+            <LayoutTemplate size={15} />
+            <span>Editar Topo (Hero)</span>
+          </Link>
           <Link href="/admin/collections/obras/create" className="djg-btn djg-btn--primary">
             <Plus size={15} />
-            <span>Cadastrar Nova Obra</span>
+            <span>Nova Obra</span>
           </Link>
         </div>
       </header>
 
-      {/* Grid de Métricas & Ações Rápidas Customizado para DJG */}
+      {/* Grid de Métricas & Ações Rápidas */}
       <section className="djg-stats-grid">
-        {/* Card 1: Obras & Residências */}
         <div className="djg-card">
           <div className="djg-card__top">
             <div className="djg-card__icon-wrapper">
@@ -110,24 +137,23 @@ export default async function BeforeDashboard() {
             <Link
               href="/admin/collections/obras/create"
               className="djg-card__quick-add"
-              title="Cadastrar nova residência"
+              title="Cadastrar nova obra"
             >
               <Plus size={15} />
             </Link>
           </div>
           <div className="djg-card__body">
             <span className="djg-card__count">{obrasCount}</span>
-            <span className="djg-card__label">Obras no Portfólio</span>
+            <span className="djg-card__label">Obras &amp; Canteiros</span>
           </div>
           <div className="djg-card__footer">
             <Link href="/admin/collections/obras" className="djg-card__link">
-              <span>Gerenciar vitrine de obras</span>
+              <span>Gerenciar vitrine</span>
               <ArrowRight size={14} />
             </Link>
           </div>
         </div>
 
-        {/* Card 2: Leads / Orçamentos Recebidos */}
         <div className="djg-card">
           <div className="djg-card__top">
             <div className="djg-card__icon-wrapper">
@@ -140,13 +166,12 @@ export default async function BeforeDashboard() {
           </div>
           <div className="djg-card__footer">
             <Link href="/admin/collections/leads" className="djg-card__link">
-              <span>Ver contatos & propostas</span>
+              <span>Ver contatos &amp; propostas</span>
               <ArrowRight size={14} />
             </Link>
           </div>
         </div>
 
-        {/* Card 3: Fotos & Mídias */}
         <div className="djg-card">
           <div className="djg-card__top">
             <div className="djg-card__icon-wrapper">
@@ -155,7 +180,7 @@ export default async function BeforeDashboard() {
             <Link
               href="/admin/collections/media/create"
               className="djg-card__quick-add"
-              title="Fazer novo upload de imagem"
+              title="Enviar nova imagem"
             >
               <Upload size={15} />
             </Link>
@@ -166,13 +191,12 @@ export default async function BeforeDashboard() {
           </div>
           <div className="djg-card__footer">
             <Link href="/admin/collections/media" className="djg-card__link">
-              <span>Abrir galeria de mídia</span>
+              <span>Abrir biblioteca</span>
               <ArrowRight size={14} />
             </Link>
           </div>
         </div>
 
-        {/* Card 4: Depoimentos de Clientes */}
         <div className="djg-card">
           <div className="djg-card__top">
             <div className="djg-card__icon-wrapper">
@@ -188,7 +212,7 @@ export default async function BeforeDashboard() {
           </div>
           <div className="djg-card__body">
             <span className="djg-card__count">{depoimentosCount}</span>
-            <span className="djg-card__label">Depoimentos Publicados</span>
+            <span className="djg-card__label">Depoimentos</span>
           </div>
           <div className="djg-card__footer">
             <Link href="/admin/collections/depoimentos" className="djg-card__link">
@@ -199,98 +223,48 @@ export default async function BeforeDashboard() {
         </div>
       </section>
 
-      {/* GUIA VISUAL: ONDE CADA FOTO APARECE NO SITE? */}
-      <section className="djg-section djg-guide-section">
+      {/* Últimos Orçamentos Recebidos */}
+      <section className="djg-section">
         <div className="djg-section__header">
           <div className="djg-section__title-group">
-            <Compass size={18} className="djg-section__icon" />
-            <div>
-              <h2 className="djg-section__title">Guia Visual: Onde cada foto aparece no site?</h2>
-              <p className="djg-section__desc">
-                Entenda visualmente onde as imagens cadastradas no painel são exibidas para os visitantes.
-              </p>
-            </div>
+            <Briefcase size={18} className="djg-section__icon" />
+            <h2 className="djg-section__title">Últimas Solicitações de Análise</h2>
           </div>
+          <Link href="/admin/collections/leads" className="djg-link-all">
+            <span>Ver todos ({leadsCount})</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
 
-        <div className="djg-guide-grid">
-          {/* Card 1: Foto de Capa da Obra */}
-          <div className="djg-guide-card">
-            <div className="djg-guide-card__badge">1. Vitrine Principal da Home</div>
-            <div className="djg-guide-card__wireframe">
-              <div className="djg-wf-card">
-                <div className="djg-wf-card__img">
-                  <span>📸 FOTO DE CAPA</span>
+        {recentLeads.length > 0 ? (
+          <div className="djg-leads-list">
+            {recentLeads.map((lead) => (
+              <Link
+                key={lead.id}
+                href={`/admin/collections/leads/${lead.id}`}
+                className="djg-lead-row"
+              >
+                <div className="djg-lead-row__main">
+                  <span className="djg-lead-row__name">{lead.nome}</span>
+                  <span className="djg-lead-row__meta">
+                    {lead.condominio} • {lead.faseObra}
+                  </span>
                 </div>
-                <div className="djg-wf-card__content">
-                  <div className="djg-wf-card__pill">Orla 14 • 1.100 m²</div>
-                  <div className="djg-wf-card__title">Villa Orla 14</div>
-                  <div className="djg-wf-card__sub">Piscina em Balanço & Vista Lago</div>
-                </div>
-              </div>
-            </div>
-            <h3 className="djg-guide-card__title">Foto de Capa da Obra</h3>
-            <p className="djg-guide-card__desc">
-              É a imagem principal que chama a atenção do cliente na grade de obras da página inicial.
-            </p>
-            <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Campo &quot;Foto de Capa&quot; em Obras & Residências</span>
-              <span><strong>Formato ideal:</strong> Horizontal (16:9 ou 4:3), mín. 1200×800 px</span>
-            </div>
+                <span className={`djg-lead-badge djg-lead-badge--${lead.status || 'novo'}`}>
+                  {LEAD_STATUS_LABELS[lead.status || 'novo'] || 'Novo'}
+                </span>
+              </Link>
+            ))}
           </div>
-
-          {/* Card 2: Álbum / Memorial */}
-          <div className="djg-guide-card">
-            <div className="djg-guide-card__badge">2. Modal em Tela Cheia (Detalhes)</div>
-            <div className="djg-guide-card__wireframe">
-              <div className="djg-wf-modal">
-                <div className="djg-wf-modal__main">
-                  <span>🖼️ FOTO AMPLIADA EM ALTA DEFINIÇÃO</span>
-                </div>
-                <div className="djg-wf-modal__thumbs">
-                  <div className="active">Fachada</div>
-                  <div>Living</div>
-                  <div>Gourmet</div>
-                </div>
-              </div>
-            </div>
-            <h3 className="djg-guide-card__title">Álbum de Fotos da Residência</h3>
-            <p className="djg-guide-card__desc">
-              Fotos que o visitante navega ao clicar no botão &quot;Memorial Fotográfico&quot; da obra (fachada, living, gourmet).
-            </p>
-            <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Lista &quot;Álbum de Fotos&quot; dentro de cada Obra</span>
-              <span><strong>Formato ideal:</strong> Alta resolução (1920×1080 px ou superior)</span>
-            </div>
-          </div>
-
-          {/* Card 3: Banner Monumental Hero */}
-          <div className="djg-guide-card">
-            <div className="djg-guide-card__badge">3. Topo do Site (Hero)</div>
-            <div className="djg-guide-card__wireframe">
-              <div className="djg-wf-hero">
-                <div className="djg-wf-hero__bg">
-                  <span>🏛️ FOTO PANORÂMICA DE ABERTURA</span>
-                </div>
-                <div className="djg-wf-hero__text">
-                  <div className="title">Liberdade que mora na escolha...</div>
-                  <div className="bar" />
-                </div>
-              </div>
-            </div>
-            <h3 className="djg-guide-card__title">Banner Imersivo de Abertura</h3>
-            <p className="djg-guide-card__desc">
-              Foto que ocupa toda a tela inicial do site, com gradiente sóbrio que valoriza o impacto arquitetônico.
-            </p>
-            <div className="djg-guide-card__specs">
-              <span><strong>Onde cadastrar:</strong> Categoria &quot;Banners & Capas&quot; em Mídias</span>
-              <span><strong>Formato ideal:</strong> Panorâmico (1920×1080 px ou 2560 px)</span>
-            </div>
-          </div>
-        </div>
+        ) : (
+          <p className="djg-empty-inline">
+            Nenhuma solicitação de orçamento recebida ainda. Os formulários enviados no site
+            aparecerão aqui automaticamente.
+          </p>
+        )}
       </section>
 
-      {/* Seção de Mídias Recentes */}
+      {/* Fotos Recentes no Acervo */}
       <section className="djg-section">
         <div className="djg-section__header">
           <div className="djg-section__title-group">
@@ -303,7 +277,7 @@ export default async function BeforeDashboard() {
           </Link>
         </div>
 
-        {recentMedia && recentMedia.length > 0 ? (
+        {recentMedia.length > 0 ? (
           <div className="djg-media-grid">
             {recentMedia.map((item) => {
               const displayUrl = item.thumbnailURL || item.url || ''
@@ -345,7 +319,9 @@ export default async function BeforeDashboard() {
               <Upload size={32} />
             </div>
             <h3>Nenhuma imagem cadastrada ainda</h3>
-            <p>Comece a alimentar o acervo do portfólio enviando fotografias, banners e identidades visuais.</p>
+            <p>
+              Comece a alimentar o acervo enviando fotografias de obras, banners e depoimentos.
+            </p>
             <Link href="/admin/collections/media/create" className="djg-btn djg-btn--primary">
               <Plus size={16} />
               <span>Fazer Primeiro Upload</span>
@@ -353,19 +329,6 @@ export default async function BeforeDashboard() {
           </div>
         )}
       </section>
-
-      {/* Rodapé do Dashboard com Seed / Ferramentas de Apoio */}
-      <footer className="djg-footer-panel">
-        <div className="djg-footer-panel__content">
-          <div className="djg-footer-panel__left">
-            <Database size={16} />
-            <span>Dados de Demonstração:</span>
-          </div>
-          <div className="djg-footer-panel__actions">
-            <SeedButton />
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

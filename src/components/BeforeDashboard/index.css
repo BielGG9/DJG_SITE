@@ -671,3 +671,76 @@
 .djg-guide-card__specs strong {
   color: #e4e4e7;
 }
+
+/* --------------------------------------------------------------------------
+   Últimas Solicitações de Análise (Leads)
+   -------------------------------------------------------------------------- */
+.djg-leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.djg-lead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.djg-lead-row:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.djg-lead-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.djg-lead-row__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--theme-elevation-1000, #f4f4f5);
+}
+
+.djg-lead-row__meta {
+  font-size: 0.78rem;
+  color: var(--theme-text-muted, #9ca3af);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.djg-lead-badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.djg-lead-badge--novo {
+  background: rgba(37, 211, 102, 0.14);
+  color: #4ade80;
+  border-color: rgba(37, 211, 102, 0.3);
+}
+
+.djg-empty-inline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--theme-text-muted, #9ca3af);
+}

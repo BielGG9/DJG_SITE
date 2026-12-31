@@ -5,13 +5,37 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 
-export const HeroSection: React.FC = () => {
+export interface HeroData {
+  backgroundImageUrl?: string | null
+  headline?: string | null
+  headlineSecondary?: string | null
+  subtitle?: string | null
+  stat1Value?: string | null
+  stat1Label?: string | null
+  stat2Value?: string | null
+  stat2Label?: string | null
+}
+
+export const HeroSection: React.FC<{ data?: HeroData | null }> = ({ data }) => {
+  const bgUrl = data?.backgroundImageUrl || '/images/djg/hero_luxury_mansion.webp'
+  const headline = data?.headline || 'Liberdade que mora na escolha.'
+  const headlineSecondary =
+    data?.headlineSecondary ||
+    'Viva a sua vida e deixe a materialização do seu projeto com a DJG.'
+  const subtitle =
+    data?.subtitle ||
+    'Arquitetura autoral executada com rigor milimétrico, presença dos diretores no canteiro e controle financeiro transparente.'
+  const stat1Value = data?.stat1Value || '14 Anos'
+  const stat1Label = data?.stat1Label || 'Solidez em Engenharia'
+  const stat2Value = data?.stat2Value || '100%'
+  const stat2Label = data?.stat2Label || 'Fidelidade ao Prazo'
+
   return (
     <section className="relative min-h-[92vh] flex items-end justify-start overflow-hidden bg-[#0c0d10] pt-28 sm:pt-36 pb-16 lg:pb-24">
       {/* Background Luxury Architectural Photo with Sober Gradient Veil */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/djg/hero_luxury_mansion.webp"
+          src={bgUrl}
           alt="Residência Alto Padrão DJG — Arquitetura Contemporânea"
           fill
           priority
@@ -26,14 +50,11 @@ export const HeroSection: React.FC = () => {
         {/* Headline sóbria, elegante e sem artifícios de cor isolada */}
         <div className="max-w-4xl flex flex-col gap-4">
           <h1 className="font-headline text-4xl sm:text-5xl lg:text-7xl font-medium text-white tracking-tight leading-[1.08]">
-            Liberdade que mora na escolha.{' '}
-            <span className="text-white/60 font-light">
-              Viva a sua vida e deixe a materialização do seu projeto com a DJG.
-            </span>
+            {headline}{' '}
+            <span className="text-white/60 font-light">{headlineSecondary}</span>
           </h1>
           <p className="text-neutral-400 text-base sm:text-lg lg:text-xl max-w-2xl font-light leading-relaxed">
-            Arquitetura autoral executada com rigor milimétrico, presença dos diretores no canteiro
-            e controle financeiro transparente.
+            {subtitle}
           </p>
         </div>
 
@@ -44,19 +65,19 @@ export const HeroSection: React.FC = () => {
             <div className="flex items-center gap-8 lg:gap-12">
               <div className="flex flex-col">
                 <span className="font-headline text-3xl lg:text-4xl font-semibold text-white tabular-nums">
-                  14 Anos
+                  {stat1Value}
                 </span>
                 <span className="text-xs uppercase tracking-wider text-neutral-400">
-                  Solidez em Engenharia
+                  {stat1Label}
                 </span>
               </div>
               <Separator orientation="vertical" className="h-10 bg-white/10" />
               <div className="flex flex-col">
                 <span className="font-headline text-3xl lg:text-4xl font-semibold text-white tabular-nums">
-                  100%
+                  {stat2Value}
                 </span>
                 <span className="text-xs uppercase tracking-wider text-neutral-400">
-                  Fidelidade ao Prazo
+                  {stat2Label}
                 </span>
               </div>
             </div>

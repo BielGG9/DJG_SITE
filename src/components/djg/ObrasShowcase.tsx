@@ -34,11 +34,29 @@ export interface ObraItem {
   photos: ObraPhoto[]
 }
 
-export const ObrasShowcase: React.FC = () => {
+export interface CanteiroItem {
+  nome: string
+  condominio: string
+  fase: string
+  progresso: number
+  image: string
+  progressoCor?: string
+  badgeCor?: string
+}
+
+interface ObrasShowcaseProps {
+  obrasFromCMS?: ObraItem[]
+  canteirosFromCMS?: CanteiroItem[]
+}
+
+export const ObrasShowcase: React.FC<ObrasShowcaseProps> = ({
+  obrasFromCMS,
+  canteirosFromCMS,
+}) => {
   const [selectedObraIndex, setSelectedObraIndex] = useState<number | null>(null)
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number>(0)
 
-  const obrasEntregues: ObraItem[] = [
+  const defaultObrasEntregues: ObraItem[] = [
     {
       id: 'villa-orla-14',
       title: 'Villa Orla 14',
@@ -233,6 +251,9 @@ export const ObrasShowcase: React.FC = () => {
     },
   ]
 
+  const obrasEntregues =
+    obrasFromCMS && obrasFromCMS.length > 0 ? obrasFromCMS : defaultObrasEntregues
+
   const activeObra = selectedObraIndex !== null ? obrasEntregues[selectedObraIndex] : null
   const currentPhoto =
     activeObra && activeObra.photos[selectedPhotoIndex]
@@ -296,7 +317,7 @@ export const ObrasShowcase: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [selectedObraIndex, photoCount])
 
-  const canteirosAtivos = [
+  const defaultCanteirosAtivos: CanteiroItem[] = [
     {
       nome: 'Casa AG',
       condominio: 'Alphaville',
@@ -334,6 +355,9 @@ export const ObrasShowcase: React.FC = () => {
       image: '/images/stitch/mansao_alphaville2.png',
     },
   ]
+
+  const canteirosAtivos =
+    canteirosFromCMS && canteirosFromCMS.length > 0 ? canteirosFromCMS : defaultCanteirosAtivos
 
   return (
     <>
@@ -657,7 +681,7 @@ export const ObrasShowcase: React.FC = () => {
                   </Badge>
                   <Badge
                     variant="outline"
-                    className={`absolute bottom-3 right-3 rounded-none px-2 py-0.5 text-xs font-medium tabular-nums ${canteiro.badgeCor}`}
+                    className={`absolute bottom-3 right-3 rounded-none px-2 py-0.5 text-xs font-medium tabular-nums ${canteiro.badgeCor || 'bg-black/75 backdrop-blur-md text-white border border-white/20'}`}
                   >
                     {canteiro.progresso}%
                   </Badge>
@@ -674,7 +698,7 @@ export const ObrasShowcase: React.FC = () => {
                     value={canteiro.progresso}
                     aria-label={`Progresso da obra ${canteiro.nome}: ${canteiro.progresso}%`}
                     className="h-1 rounded-none bg-white/10"
-                    indicatorClassName={`${canteiro.progressoCor} duration-500`}
+                    indicatorClassName={`${canteiro.progressoCor || 'bg-white/90'} duration-500`}
                   />
                 </CardContent>
               </Card>
