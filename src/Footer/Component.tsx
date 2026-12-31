@@ -1,6 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
 import { Logo } from '@/components/Logo/Logo'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Separator } from '@/components/ui/separator'
 
 export async function Footer() {
   return (
@@ -137,25 +140,35 @@ export async function Footer() {
                   </svg>
                 </div>
 
-                <a
-                  className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-black/80 backdrop-blur-sm text-[0.65rem] font-medium text-white uppercase tracking-wider flex items-center gap-1 border border-white/20 hover:bg-white hover:text-black transition-colors z-10"
-                  href="https://maps.google.com/?q=Orla+14+Palmas+TO"
-                  rel="noopener noreferrer"
-                  target="_blank"
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="absolute top-2.5 left-2.5 h-auto rounded-none px-2.5 py-1 bg-black/80 backdrop-blur-sm text-[0.65rem] font-medium text-white uppercase tracking-wider border-white/20 hover:bg-white hover:text-black z-10"
                 >
-                  <span>Abrir no Google Maps</span>
-                </a>
+                  <a
+                    href="https://maps.google.com/?q=Orla+14+Palmas+TO"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span>Abrir no Google Maps</span>
+                  </a>
+                </Button>
 
-                <span className="absolute bottom-2 right-2 text-[0.6rem] text-neutral-400 z-10 font-medium tracking-wider uppercase">
+                <Badge
+                  variant="outline"
+                  className="absolute bottom-2 right-2 rounded-none border-transparent bg-transparent px-1 py-0 text-[0.6rem] text-neutral-400 z-10 font-medium tracking-wider uppercase"
+                >
                   Palmas - TO
-                </span>
+                </Badge>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-8 text-center">
+      <Separator className="bg-white/10" />
+      <div className="py-8 text-center">
         <p className="text-xs text-neutral-500 tracking-wider">
           © {new Date().getFullYear()} DJG Engenharia — Todos os direitos reservados.
         </p>

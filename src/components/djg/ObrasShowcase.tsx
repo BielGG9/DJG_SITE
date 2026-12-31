@@ -11,6 +11,12 @@ import {
   Maximize2,
   Layers,
 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Progress } from '@/components/ui/progress'
+import { Separator } from '@/components/ui/separator'
 
 export interface ObraPhoto {
   url: string
@@ -289,24 +295,17 @@ export const ObrasShowcase: React.FC = () => {
     }
   }
 
-  // Controles de teclado e bloqueio de scroll
+  // Controles de teclado (setas esquerda/direita; Escape e scroll lock gerenciados pelo Radix Dialog)
   useEffect(() => {
-    if (selectedObraIndex !== null) {
-      document.body.style.overflow = 'hidden'
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setSelectedObraIndex(null)
-        if (photoCount === 0) return
-        if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev + 1) % photoCount)
-        if (e.key === 'ArrowLeft') setSelectedPhotoIndex((prev) => (prev - 1 + photoCount) % photoCount)
-      }
-      window.addEventListener('keydown', handleKeyDown)
-      return () => {
-        document.body.style.overflow = ''
-        window.removeEventListener('keydown', handleKeyDown)
-      }
-    } else {
-      document.body.style.overflow = ''
+    if (selectedObraIndex === null) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (photoCount === 0) return
+      if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev + 1) % photoCount)
+      if (e.key === 'ArrowLeft')
+        setSelectedPhotoIndex((prev) => (prev - 1 + photoCount) % photoCount)
     }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
   }, [selectedObraIndex, photoCount])
 
   const canteirosAtivos = [
@@ -398,18 +397,27 @@ export const ObrasShowcase: React.FC = () => {
 
                 {/* Top Badges */}
                 <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
-                  <span className="px-3 py-1 bg-black/70 backdrop-blur-md text-white text-xs font-medium tracking-widest uppercase border border-white/15">
+                  <Badge
+                    variant="outline"
+                    className="rounded-none px-3 py-1 bg-black/70 backdrop-blur-md text-white text-xs font-medium tracking-widest uppercase border-white/15"
+                  >
                     {obra.location}
-                  </span>
-                  <span className="px-2.5 py-1 bg-white/10 backdrop-blur-md text-white/90 text-xs font-medium border border-white/15 flex items-center gap-1.5">
+                  </Badge>
+                  <Badge
+                    variant="outline"
+                    className="rounded-none px-2.5 py-1 bg-white/10 backdrop-blur-md text-white/90 text-xs font-medium border-white/15 gap-1.5"
+                  >
                     <Layers className="w-3 h-3 text-neutral-400" />
                     {obra.photos.length} Fotos
-                  </span>
+                  </Badge>
                 </div>
                 <div className="absolute top-5 right-5 z-10">
-                  <span className="px-2.5 py-1 bg-white/10 backdrop-blur-md text-white text-xs font-medium tracking-wider uppercase tabular-nums border border-white/15">
+                  <Badge
+                    variant="outline"
+                    className="rounded-none px-2.5 py-1 bg-white/10 backdrop-blur-md text-white text-xs font-medium tracking-wider uppercase tabular-nums border-white/15"
+                  >
                     {obra.metragem}
-                  </span>
+                  </Badge>
                 </div>
 
                 {/* Bottom Card Title & Concepts */}
@@ -436,91 +444,103 @@ export const ObrasShowcase: React.FC = () => {
 
           {/* Bottom Action Button */}
           <div className="flex justify-center pt-4">
-            <a
-              href="#analise"
-              className="inline-flex items-center gap-2.5 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/15 text-white text-xs font-medium uppercase tracking-wider transition-all focus-visible:ring-2 focus-visible:ring-white"
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-none h-auto px-8 py-4 bg-white/5 hover:bg-white/10 border-white/15 text-white hover:text-white text-xs font-medium uppercase tracking-wider gap-2.5 focus-visible:ring-2 focus-visible:ring-white"
             >
-              <BookOpen className="w-4 h-4 text-neutral-400" aria-hidden="true" />
-              <span>Solicitar Portfólio Completo em Alta Resolução</span>
-            </a>
+              <a href="#analise">
+                <BookOpen className="w-4 h-4 text-neutral-400" aria-hidden="true" />
+                <span>Solicitar Portfólio Completo em Alta Resolução</span>
+              </a>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Modal Flutuante / Galeria de Fotos da Residência Selecionada */}
-      {activeObra && currentPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Galeria de fotos de ${activeObra.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200 select-none overflow-x-hidden"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedObraIndex(null)
-          }}
-        >
-          {/* Card Flutuante do Modal (Sem sensação de sair da tela) */}
-          <div className="relative w-full max-w-5xl bg-[#14171d] border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in zoom-in-95 duration-200 overflow-x-hidden">
+      {/* Modal Flutuante / Galeria de Fotos da Residência Selecionada (shadcn Dialog) */}
+      <Dialog
+        open={Boolean(activeObra && currentPhoto)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedObraIndex(null)
+        }}
+      >
+        {activeObra && currentPhoto && (
+          <DialogContent
+            showCloseButton={false}
+            className="w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl sm:max-w-5xl bg-[#14171d] border-white/15 rounded-xl shadow-2xl p-0 gap-0 flex flex-col overflow-hidden max-h-[92vh] select-none"
+          >
             {/* Header do Modal com Identificação da Casa e Ações */}
             <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0f1115] shrink-0 gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="font-headline text-base sm:text-lg font-medium text-white truncate">
+                <DialogTitle className="font-headline text-base sm:text-lg font-medium text-white truncate">
                   {activeObra.title}
-                </span>
-                <span className="text-xs text-neutral-400 font-light hidden sm:inline whitespace-nowrap">
+                </DialogTitle>
+                <DialogDescription className="text-xs text-neutral-400 font-light hidden sm:inline whitespace-nowrap">
                   • {activeObra.location} ({activeObra.metragem})
-                </span>
+                </DialogDescription>
               </div>
 
               {/* Controles de Navegação entre Obras e Fechar */}
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
                 <div className="hidden md:flex items-center border border-white/10 bg-white/5 text-xs text-neutral-300 rounded-sm overflow-hidden">
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="sm"
                     onClick={prevObra}
-                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors border-r border-white/10 cursor-pointer"
+                    className="h-7 rounded-none px-2.5 text-xs text-neutral-300 hover:bg-white/10 hover:text-white cursor-pointer"
                     title="Obra anterior"
                   >
                     ← Anterior
-                  </button>
-                  <button
+                  </Button>
+                  <Separator orientation="vertical" className="h-5 bg-white/10" />
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="sm"
                     onClick={nextObra}
-                    className="px-2.5 py-1 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                    className="h-7 rounded-none px-2.5 text-xs text-neutral-300 hover:bg-white/10 hover:text-white cursor-pointer"
                     title="Próxima obra"
                   >
                     Próxima →
-                  </button>
+                  </Button>
                 </div>
 
                 <span className="text-xs text-neutral-400 tabular-nums">
                   {selectedPhotoIndex + 1} / {activeObra.photos.length}
                 </span>
 
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="icon"
                   onClick={() => setSelectedObraIndex(null)}
                   aria-label="Fechar galeria"
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 border border-white/10 hover:border-white/20 transition-colors cursor-pointer"
+                  className="size-8 rounded-full bg-transparent text-neutral-400 hover:text-white hover:bg-white/10 border-white/10 hover:border-white/20 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* Palco Central da Foto com Altura Garantida e Setas nos Dois Lados */}
             <div className="relative w-full h-[320px] sm:h-[440px] md:h-[520px] bg-black/95 flex items-center justify-center overflow-hidden">
               {/* Seta Esquerda */}
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={(e) => {
                   e.stopPropagation()
                   prevPhoto()
                 }}
                 aria-label="Foto anterior deste projeto (seta esquerda)"
-                className="absolute left-3 sm:left-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/80 hover:bg-white hover:text-black border border-white/25 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-md cursor-pointer"
+                className="absolute left-3 sm:left-4 z-20 size-10 sm:size-11 rounded-full bg-black/80 hover:bg-white hover:text-black border-white/25 hover:border-white text-white shadow-xl backdrop-blur-md cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
+              </Button>
 
               {/* Imagem em Exibição com Chave Única e Carregamento Imediato */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -537,23 +557,23 @@ export const ObrasShowcase: React.FC = () => {
               </div>
 
               {/* Seta Direita */}
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={(e) => {
                   e.stopPropagation()
                   nextPhoto()
                 }}
                 aria-label="Próxima foto deste projeto (seta direita)"
-                className="absolute right-3 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/80 hover:bg-white hover:text-black border border-white/25 hover:border-white text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-md cursor-pointer"
+                className="absolute right-3 sm:right-4 z-20 size-10 sm:size-11 rounded-full bg-black/80 hover:bg-white hover:text-black border-white/25 hover:border-white text-white shadow-xl backdrop-blur-md cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
+              </Button>
 
               {/* Legenda sutil no rodapé da foto */}
               <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none z-10">
-                <p className="text-xs sm:text-sm text-white font-medium">
-                  {currentPhoto.title}
-                </p>
+                <p className="text-xs sm:text-sm text-white font-medium">{currentPhoto.title}</p>
                 {currentPhoto.subtitle && (
                   <p className="text-[11px] sm:text-xs text-neutral-400 font-light mt-0.5">
                     {currentPhoto.subtitle}
@@ -578,7 +598,13 @@ export const ObrasShowcase: React.FC = () => {
                     }`}
                     title={photo.title}
                   >
-                    <Image src={photo.url} alt={photo.title} fill unoptimized className="object-cover" />
+                    <Image
+                      src={photo.url}
+                      alt={photo.title}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                   </button>
                 ))}
               </div>
@@ -586,39 +612,48 @@ export const ObrasShowcase: React.FC = () => {
               {/* Duas Opções Claras: WhatsApp Direto OU Preencher Análise no Site */}
               <div className="flex items-center gap-2 shrink-0">
                 {/* Opção A: WhatsApp com Mensagem Parametrizada da Obra */}
-                <a
-                  href={generateProjectWhatsAppUrl(activeObra, currentPhoto)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-all shadow-lg shrink-0 cursor-pointer"
-                  title="Falar no WhatsApp sobre esta residência"
+                <Button
+                  asChild
+                  size="sm"
+                  className="h-9 px-3 sm:px-4 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold uppercase tracking-wider rounded-sm shadow-lg shrink-0"
                 >
-                  <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M12.031 2C6.495 2 2 6.494 2 12.029c0 1.954.557 3.864 1.614 5.518L2 22l4.613-1.579a9.97 9.97 0 005.418 1.579h.004c5.535 0 10.029-4.495 10.029-10.03 0-2.68-1.043-5.197-2.937-7.091A9.957 9.957 0 0012.031 2zm0 18.36a8.318 8.318 0 01-4.242-1.16l-.304-.18-3.155 1.08.846-3.076-.198-.315a8.314 8.314 0 01-1.278-4.38c0-4.604 3.746-8.35 8.353-8.35a8.293 8.293 0 015.908 2.447 8.296 8.296 0 012.443 5.903c0 4.605-3.748 8.35-8.351 8.35zm4.577-6.242c-.251-.126-1.483-.732-1.713-.815-.23-.084-.397-.126-.564.126-.168.251-.649.815-.796.983-.146.167-.293.188-.544.063-.251-.126-1.06-.391-2.02-1.246-.747-.666-1.252-1.489-1.398-1.74-.147-.251-.016-.387.11-.512.112-.113.251-.293.376-.439.126-.147.168-.251.251-.418.084-.168.042-.314-.021-.44-.063-.125-.565-1.36-.774-1.862-.204-.49-.412-.423-.565-.431l-.481-.008c-.168 0-.44.063-.67.314-.23.251-.879.858-.879 2.093s.9 2.428 1.025 2.595c.126.168 1.77 2.702 4.288 3.79.6.259 1.068.414 1.433.53.603.191 1.152.164 1.585.1 0.484-.072 1.483-.607 1.693-1.193.21-.586.21-1.088.147-1.193-.063-.105-.23-.168-.481-.293z" />
-                  </svg>
-                  <span className="hidden sm:inline">WhatsApp Deste Padrão</span>
-                  <span className="sm:hidden">WhatsApp</span>
-                </a>
+                  <a
+                    href={generateProjectWhatsAppUrl(activeObra, currentPhoto)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Falar no WhatsApp sobre esta residência"
+                  >
+                    <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                      <path d="M12.031 2C6.495 2 2 6.494 2 12.029c0 1.954.557 3.864 1.614 5.518L2 22l4.613-1.579a9.97 9.97 0 005.418 1.579h.004c5.535 0 10.029-4.495 10.029-10.03 0-2.68-1.043-5.197-2.937-7.091A9.957 9.957 0 0012.031 2zm0 18.36a8.318 8.318 0 01-4.242-1.16l-.304-.18-3.155 1.08.846-3.076-.198-.315a8.314 8.314 0 01-1.278-4.38c0-4.604 3.746-8.35 8.353-8.35a8.293 8.293 0 015.908 2.447 8.296 8.296 0 012.443 5.903c0 4.605-3.748 8.35-8.351 8.35zm4.577-6.242c-.251-.126-1.483-.732-1.713-.815-.23-.084-.397-.126-.564.126-.168.251-.649.815-.796.983-.146.167-.293.188-.544.063-.251-.126-1.06-.391-2.02-1.246-.747-.666-1.252-1.489-1.398-1.74-.147-.251-.016-.387.11-.512.112-.113.251-.293.376-.439.126-.147.168-.251.251-.418.084-.168.042-.314-.021-.44-.063-.125-.565-1.36-.774-1.862-.204-.49-.412-.423-.565-.431l-.481-.008c-.168 0-.44.063-.67.314-.23.251-.879.858-.879 2.093s.9 2.428 1.025 2.595c.126.168 1.77 2.702 4.288 3.79.6.259 1.068.414 1.433.53.603.191 1.152.164 1.585.1 0.484-.072 1.483-.607 1.693-1.193.21-.586.21-1.088.147-1.193-.063-.105-.23-.168-.481-.293z" />
+                    </svg>
+                    <span className="hidden sm:inline">WhatsApp Deste Padrão</span>
+                    <span className="sm:hidden">WhatsApp</span>
+                  </a>
+                </Button>
 
                 {/* Opção B: Preencher Formulário com a Casa Pré-selecionada */}
-                <button
+                <Button
                   type="button"
+                  size="sm"
                   onClick={() => handleSelectProjectForForm(activeObra)}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0 cursor-pointer"
+                  className="h-9 px-3 sm:px-4 bg-white hover:bg-neutral-200 text-[#0c0d10] text-xs font-semibold uppercase tracking-wider rounded-sm shrink-0 cursor-pointer"
                   title="Preencher dados da análise técnica no site"
                 >
                   <span className="hidden sm:inline">Preencher Análise</span>
                   <span className="sm:hidden">Formulário</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </DialogContent>
+        )}
+      </Dialog>
 
       {/* 2. CANTEIROS ATIVOS */}
-      <section className="w-full bg-[#0c0d10] text-[#f4f4f5] py-20 border-t border-b border-white/10" id="canteiros">
+      <section
+        className="w-full bg-[#0c0d10] text-[#f4f4f5] py-20 border-t border-b border-white/10"
+        id="canteiros"
+      >
         <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -638,9 +673,9 @@ export const ObrasShowcase: React.FC = () => {
           {/* Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {canteirosAtivos.map((canteiro, idx) => (
-              <div
+              <Card
                 key={idx}
-                className="bg-[#14171d] border border-white/10 overflow-hidden group hover:border-white/25 transition-colors"
+                className="rounded-none bg-[#14171d] border-white/10 overflow-hidden group hover:border-white/25 transition-colors shadow-none"
               >
                 <div className="h-48 relative overflow-hidden bg-black/40">
                   <Image
@@ -650,38 +685,35 @@ export const ObrasShowcase: React.FC = () => {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-80"
                   />
-                  <span className="absolute top-3 left-3 px-2 py-0.5 bg-black/70 backdrop-blur-sm text-[0.65rem] font-medium uppercase text-white border border-white/10">
+                  <Badge
+                    variant="outline"
+                    className="absolute top-3 left-3 rounded-none px-2 py-0.5 bg-black/70 backdrop-blur-sm text-[0.65rem] font-medium uppercase text-white border-white/10"
+                  >
                     {canteiro.condominio}
-                  </span>
-                  <span
-                    className={`absolute bottom-3 right-3 px-2 py-0.5 text-xs font-medium tabular-nums ${canteiro.badgeCor}`}
+                  </Badge>
+                  <Badge
+                    variant="outline"
+                    className={`absolute bottom-3 right-3 rounded-none px-2 py-0.5 text-xs font-medium tabular-nums ${canteiro.badgeCor}`}
                   >
                     {canteiro.progresso}%
-                  </span>
+                  </Badge>
                 </div>
 
-                <div className="p-4 flex flex-col gap-2">
+                <CardContent className="p-4 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <span className="font-headline text-lg font-medium text-white">
                       {canteiro.nome}
                     </span>
                     <span className="text-xs text-neutral-400">{canteiro.fase}</span>
                   </div>
-                  <div
-                    className="w-full h-1 bg-white/10 overflow-hidden"
-                    role="progressbar"
-                    aria-valuenow={canteiro.progresso}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
+                  <Progress
+                    value={canteiro.progresso}
                     aria-label={`Progresso da obra ${canteiro.nome}: ${canteiro.progresso}%`}
-                  >
-                    <div
-                      className={`h-full ${canteiro.progressoCor} transition-all duration-500`}
-                      style={{ width: `${canteiro.progresso}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
+                    className="h-1 rounded-none bg-white/10"
+                    indicatorClassName={`${canteiro.progressoCor} duration-500`}
+                  />
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>

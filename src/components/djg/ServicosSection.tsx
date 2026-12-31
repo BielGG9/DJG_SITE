@@ -2,6 +2,10 @@
 
 import React from 'react'
 import { ArrowRight, Check } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
 
 export const ServicosSection: React.FC = () => {
   const servicos = [
@@ -52,63 +56,88 @@ export const ServicosSection: React.FC = () => {
   ]
 
   return (
-    <section id="servicos" className="py-24 bg-[#071526] text-white border-t border-white/10 relative">
+    <section
+      id="servicos"
+      className="py-24 bg-[#071526] text-white border-t border-white/10 relative"
+    >
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="text-xs uppercase tracking-widest text-[#ea580c] font-semibold">
+          <Badge
+            variant="outline"
+            className="rounded-none border-transparent bg-transparent px-0 py-0 text-xs uppercase tracking-widest text-[#ea580c] font-semibold"
+          >
             Soluções de Engenharia
-          </div>
+          </Badge>
           <h2 className="font-headline text-3xl sm:text-5xl font-semibold text-white tracking-tight text-balance">
             Tudo o que a sua edificação precisa, em um único parceiro responsável
           </h2>
           <p className="text-white/70 text-base sm:text-lg font-light leading-relaxed">
-            Da concepção do planejamento estrutural até o último detalhe do acabamento nobre, garantimos rigor técnico e tranquilidade executiva.
+            Da concepção do planejamento estrutural até o último detalhe do acabamento nobre,
+            garantimos rigor técnico e tranquilidade executiva.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {servicos.map((servico, index) => (
-            <div
+            <Card
               key={index}
-              className="p-8 bg-[#0c2340] border border-white/10 hover:border-[#ea580c]/50 transition-all duration-300 shadow-xl flex flex-col justify-between"
+              className="rounded-none p-8 bg-[#0c2340] border-white/10 hover:border-[#ea580c]/50 text-white transition-all duration-300 shadow-xl flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-headline text-3xl sm:text-4xl font-bold text-[#ea580c] tabular-nums">
-                    {servico.num}
-                  </span>
-                  <span className="text-[11px] font-semibold text-white/60 uppercase tracking-wider">
-                    {servico.subtitle}
-                  </span>
-                </div>
+                <CardHeader className="p-0 mb-4">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-headline text-3xl sm:text-4xl font-bold text-[#ea580c] tabular-nums">
+                      {servico.num}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="rounded-none border-transparent bg-transparent px-0 py-0 text-[11px] font-semibold text-white/60 uppercase tracking-wider"
+                    >
+                      {servico.subtitle}
+                    </Badge>
+                  </div>
+                  <CardTitle className="font-headline text-2xl font-bold text-white">
+                    {servico.title}
+                  </CardTitle>
+                </CardHeader>
 
-                <h3 className="font-headline text-2xl font-bold text-white mb-3">
-                  {servico.title}
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed mb-6 font-light">
-                  {servico.desc}
-                </p>
-
-                <div className="space-y-3 pt-4 border-t border-white/10">
-                  {servico.itens.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
-                      <Check className="w-4 h-4 text-[#ea580c] flex-shrink-0" aria-hidden="true" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+                <CardContent className="p-0">
+                  <p className="text-sm text-white/70 leading-relaxed mb-6 font-light">
+                    {servico.desc}
+                  </p>
+                  <Separator className="bg-white/10 mb-4" />
+                  <div className="space-y-3">
+                    {servico.itens.map((item, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80"
+                      >
+                        <Check
+                          className="w-4 h-4 text-[#ea580c] flex-shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-white/10">
-                <a
-                  href="#analise"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ea580c] hover:text-white transition-colors"
+              <CardFooter className="p-0 pt-6 mt-6 flex-col items-start gap-6">
+                <Separator className="bg-white/10" />
+                <Button
+                  asChild
+                  variant="link"
+                  size="clear"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#ea580c] hover:text-white hover:no-underline gap-2"
                 >
-                  <span>Consultar viabilidade deste serviço</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+                  <a href="#analise">
+                    <span>Consultar viabilidade deste serviço</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
           ))}
         </div>
       </div>
