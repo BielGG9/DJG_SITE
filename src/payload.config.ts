@@ -25,7 +25,10 @@ export default buildConfig({
   admin: {
     meta: {
       titleSuffix: ' — DJG Studio',
-      icons: [{ rel: 'icon', url: '/favicon.ico' }],
+      icons: [
+        { rel: 'icon', type: 'image/png', url: '/favicon.png' },
+        { rel: 'icon', url: '/favicon.ico' },
+      ],
     },
     components: {
       graphics: {
