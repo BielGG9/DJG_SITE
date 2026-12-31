@@ -2,3 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+overrides:
+  dompurify: '>=3.5.0'
+  happy-dom: '>=21.0.4'
+  postcss-selector-parser@<6.1.6: '>=6.1.6'
+  esbuild@<=0.24.2: '>=0.25.0'
