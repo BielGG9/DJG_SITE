@@ -17,7 +17,7 @@ async function getGlobal<T extends Global>(slug: T, depth = 0): Promise<DataFrom
     })
 
     return global
-  } catch (error) {
+  } catch {
     // Retorna null silenciosamente se o banco não estiver disponível ou a tabela ainda não existir
     return null
   }

@@ -1,5 +1,5 @@
 'use client'
-import type { FormFieldBlock, Form as FormType } from '@payloadcms/plugin-form-builder/types'
+import type { Form as FormType } from '@payloadcms/plugin-form-builder/types'
 
 import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
@@ -31,8 +31,8 @@ export const FormBlock: React.FC<
     introContent,
   } = props
 
-  const formMethods = useForm({
-    defaultValues: formFromProps.fields,
+  const formMethods = useForm<Record<string, unknown>>({
+    defaultValues: formFromProps.fields as unknown as Record<string, unknown>,
   })
   const {
     control,
@@ -47,7 +47,7 @@ export const FormBlock: React.FC<
   const router = useRouter()
 
   const onSubmit = useCallback(
-    (data: any) => {
+    (data: Record<string, unknown>) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
         setError(undefined)
@@ -143,7 +143,7 @@ export const FormBlock: React.FC<
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
-                  {...register('_hp_website' as any)}
+                  {...register('_hp_website' as never)}
                 />
               </div>
 

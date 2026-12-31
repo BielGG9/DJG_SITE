@@ -18,7 +18,8 @@ export const OrcamentoForm: React.FC = () => {
 
   // Escuta seleção de projeto a partir do modal de fotos
   useEffect(() => {
-    const handleSetProjeto = (e: any) => {
+    const handleSetProjeto = (event: Event) => {
+      const e = event as CustomEvent<{ projeto?: string; condominio?: string }>
       if (e.detail?.projeto) {
         setProjetoReferencia(e.detail.projeto)
         if (e.detail.condominio) {
@@ -70,8 +71,11 @@ export const OrcamentoForm: React.FC = () => {
       }
 
       setSubmitted(true)
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Erro ao conectar com os servidores. Tente novamente.')
+    } catch (err) {
+      setErrorMessage(
+        (err instanceof Error && err.message) ||
+          'Erro ao conectar com os servidores. Tente novamente.',
+      )
     } finally {
       setIsSubmitting(false)
     }

@@ -29,7 +29,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { isEnabled } = await draftMode()
+  await draftMode()
 
   return (
     <html className={cn(inter.variable, plusJakarta.variable)} lang="pt-BR" suppressHydrationWarning>

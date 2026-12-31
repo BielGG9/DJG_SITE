@@ -9,8 +9,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  MapPin,
-  Ruler,
   Layers,
 } from 'lucide-react'
 

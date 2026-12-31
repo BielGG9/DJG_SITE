@@ -3,6 +3,7 @@ import React from 'react'
 export const Logo: React.FC = () => {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- asset estático renderizado no painel admin do Payload */}
       <img
         src="/images/djg/djg_logo.png"
         alt="DJG Engenharia"

@@ -12,14 +12,16 @@ import './index.css'
 
 import { getClientSideURL } from '@/utilities/getURL'
 
+type DedupedFetch = typeof fetch & { __me_deduped?: boolean }
+
 // Deduplicação de requisições /api/users/me (otimização de network)
 // Evita que o PayloadAdminBar dispare duas requisições idênticas simultâneas na montagem
 if (typeof window !== 'undefined') {
   const originalFetch = window.fetch
   let meInFlight: Promise<Response> | null = null
 
-  if (!(originalFetch as any).__me_deduped) {
-    const dedupedFetch = async function (this: any, ...args: Parameters<typeof originalFetch>) {
+  if (!(originalFetch as DedupedFetch).__me_deduped) {
+    const dedupedFetch = async function (this: unknown, ...args: Parameters<typeof originalFetch>) {
       const url =
         typeof args[0] === 'string'
           ? args[0]
@@ -51,7 +53,7 @@ if (typeof window !== 'undefined') {
       return originalFetch.apply(this, args)
     }
 
-    ;(dedupedFetch as any).__me_deduped = true
+    ;(dedupedFetch as DedupedFetch).__me_deduped = true
     window.fetch = dedupedFetch
   }
 }

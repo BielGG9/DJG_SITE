@@ -315,6 +315,7 @@ export default async function BeforeDashboard() {
                 >
                   <div className="djg-media-item__preview">
                     {displayUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- asset estático renderizado no painel admin do Payload
                       <img
                         src={displayUrl}
                         alt={item.alt || item.filename || 'Imagem'}
